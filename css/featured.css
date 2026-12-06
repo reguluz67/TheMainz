@@ -631,3 +631,26 @@
 
   text-transform: uppercase;
 }
+
+/* =====================================================
+   CLICKABLE FEATURED STORIES
+   ===================================================== */
+
+.featured-card-clickable {
+  cursor: pointer;
+}
+
+
+.featured-card-clickable:hover {
+  border-color:
+    rgba(247, 147, 26, 0.52);
+}
+
+
+.featured-card-clickable:focus-visible {
+  outline:
+    2px solid #F7931A;
+
+  outline-offset:
+    3px;
+}

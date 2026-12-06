@@ -61,3 +61,6 @@ button {
   margin-inline: auto;
 }
 
+html {
+  scroll-behavior: smooth;
+}
