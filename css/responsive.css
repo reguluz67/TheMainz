@@ -1,0 +1,370 @@
+/* =====================================================
+   TABLET / SMALL DESKTOP
+   ===================================================== */
+
+@media (max-width: 1000px) {
+
+  /* HEADER */
+
+  .nav {
+    gap: 13px;
+  }
+
+  .nav a {
+    font-size: 9px;
+  }
+
+
+  /* HERO */
+
+  .earth-photo {
+    right: -100px;
+
+    width: 66vw;
+  }
+
+
+  /* FEATURED */
+
+  .featured-card {
+    width:
+      calc(
+        (
+          min(
+            calc(100vw - 48px),
+            var(--max-width)
+          ) - 16px
+        ) / 2
+      );
+  }
+
+
+  /* CATEGORIES */
+
+  .category-grid {
+    grid-template-columns:
+      repeat(2, 1fr);
+  }
+
+}
+
+
+/* =====================================================
+   MOBILE
+   ===================================================== */
+
+@media (max-width: 760px) {
+
+  /* GLOBAL */
+
+  .container {
+    width:
+      calc(100% - 32px);
+  }
+
+
+  /* ===================================================
+     HEADER
+     =================================================== */
+
+  .site-header {
+    height: auto;
+  }
+
+  .header-inner {
+    height: 60px;
+  }
+
+  .brand {
+    font-size: 15px;
+
+    letter-spacing: 3px;
+  }
+
+  .nav,
+  .search-button {
+    display: none;
+  }
+
+  .theme-button {
+    margin-left: auto;
+  }
+
+  .mobile-menu-button {
+    display: grid;
+
+    place-items: center;
+  }
+
+
+  /* ===================================================
+     HERO
+     =================================================== */
+
+  .hero {
+    height: auto;
+
+    min-height: 570px;
+  }
+
+  .earth-photo {
+    top: 60px;
+
+    right: -235px;
+
+    width: 620px;
+
+    height: 360px;
+
+    opacity: 0.55;
+  }
+
+  .earth-photo::before {
+    background:
+      linear-gradient(
+        180deg,
+
+        rgba(5, 7, 10, 0.04) 0%,
+
+        rgba(5, 7, 10, 0.14) 38%,
+
+        rgba(5, 7, 10, 0.72) 76%,
+
+        #05070a 100%
+      );
+  }
+
+  .hero-content {
+    min-height: 570px;
+
+    justify-content:
+      flex-end;
+
+    padding:
+      90px 0 50px;
+  }
+
+  .hero h1 {
+    font-size:
+      clamp(
+        52px,
+        17vw,
+        76px
+      );
+
+    letter-spacing:
+      -3.5px;
+  }
+
+  .hero-subtitle {
+    max-width:
+      330px;
+
+    font-size:
+      22px;
+  }
+
+  .hero-copy {
+    max-width:
+      350px;
+
+    font-size:
+      13px;
+  }
+
+  .hero-actions {
+    align-items:
+      flex-start;
+
+    flex-direction:
+      column;
+
+    gap:
+      16px;
+  }
+
+  .scroll-indicator {
+    display:
+      none;
+  }
+
+
+  /* ===================================================
+     GENERAL SECTIONS
+     =================================================== */
+
+  .section {
+    padding:
+      43px 0;
+  }
+
+  .section-heading {
+    margin-bottom:
+      19px;
+  }
+
+  .section-heading h2 {
+    font-size:
+      27px;
+  }
+
+
+  /* ===================================================
+     FEATURED
+     =================================================== */
+
+  .featured-count {
+    display:
+      none;
+  }
+
+  .featured-card {
+    width:
+      min(
+        82vw,
+        320px
+      );
+  }
+
+  .featured-card-body {
+    min-height:
+      180px;
+  }
+
+
+  /* ===================================================
+     CATEGORIES
+     =================================================== */
+
+  .category-grid {
+    grid-template-columns:
+      1fr;
+  }
+
+  .category-card {
+    min-height:
+      120px;
+  }
+
+  .category-card h3 {
+    font-size:
+      18px;
+  }
+
+  .category-card p {
+    font-size:
+      12px;
+  }
+
+
+  /* ===================================================
+     MANIFESTO
+     =================================================== */
+
+  .manifesto {
+    padding:
+      55px 0;
+  }
+
+  .manifesto p {
+    font-size:
+      29px;
+  }
+
+
+  /* ===================================================
+     FOOTER
+     =================================================== */
+
+  .footer-top {
+    flex-direction:
+      column;
+
+    gap:
+      26px;
+  }
+
+  .footer-links {
+    justify-content:
+      flex-start;
+  }
+
+  .footer-bottom {
+    flex-direction:
+      column;
+
+    gap:
+      7px;
+  }
+
+}
+
+
+/* =====================================================
+   VERY SMALL PHONES
+   ===================================================== */
+
+@media (max-width: 390px) {
+
+  /* HERO */
+
+  .hero h1 {
+    font-size:
+      50px;
+  }
+
+  .hero-subtitle {
+    font-size:
+      20px;
+  }
+
+  .earth-photo {
+    right:
+      -275px;
+  }
+
+  .primary-button {
+    width:
+      100%;
+
+    justify-content:
+      center;
+  }
+
+
+  /* MOBILE MENU */
+
+  .mobile-menu-inner {
+    grid-template-columns:
+      1fr;
+  }
+
+
+  /* FEATURED */
+
+  .featured-card {
+    width:
+      86vw;
+  }
+
+}
+
+
+/* =====================================================
+   REDUCED MOTION / ACCESSIBILITY
+   ===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  html {
+    scroll-behavior:
+      auto;
+  }
+
+  .site-header,
+  .primary-button {
+    transition:
+      none;
+  }
+
+}

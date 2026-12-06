@@ -1,293 +1,971 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The Mainz | Interesting Things Worth Knowing</title>
+  <meta charset="UTF-8">
 
-    <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
 
-        body {
-            background: #08090b;
-            color: #f5f5f5;
-            font-family: Arial, Helvetica, sans-serif;
-        }
+  <title>The Mainz | Interesting Things Worth Knowing</title>
 
-        header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 28px 6%;
-            border-bottom: 1px solid #24262b;
-        }
+  <meta
+    name="description"
+    content="The Mainz is a curated publication covering technology, world affairs, business, environment, travel, people and life."
+  >
 
-        .logo {
-            font-size: 22px;
-            font-weight: 700;
-            letter-spacing: 5px;
-        }
+  <!-- CSS MODULES -->
 
-        nav {
-            display: flex;
-            gap: 28px;
-        }
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/header.css">
+  <link rel="stylesheet" href="css/hero.css">
+  <link rel="stylesheet" href="css/featured.css">
+  <link rel="stylesheet" href="css/latest.css">
+  <link rel="stylesheet" href="css/categories.css">
+  <link rel="stylesheet" href="css/footer.css">
+  <link rel="stylesheet" href="css/responsive.css">
 
-        nav a {
-            color: #aaa;
-            text-decoration: none;
-            font-size: 14px;
-            transition: color 0.2s;
-        }
-
-        nav a:hover {
-            color: white;
-        }
-
-        .theme {
-            border: 1px solid #333;
-            background: transparent;
-            color: white;
-            border-radius: 50%;
-            width: 40px;
-            height: 40px;
-            cursor: pointer;
-        }
-
-        .hero {
-            min-height: 650px;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            padding: 8%;
-            background:
-                radial-gradient(circle at 75% 50%, #152039 0%, transparent 35%),
-                radial-gradient(circle at 65% 70%, #221531 0%, transparent 30%),
-                #08090b;
-        }
-
-        .eyebrow {
-            color: #7d8ba5;
-            letter-spacing: 4px;
-            font-size: 12px;
-            margin-bottom: 25px;
-        }
-
-        h1 {
-            font-size: clamp(60px, 10vw, 140px);
-            line-height: 0.9;
-            letter-spacing: -5px;
-            margin-bottom: 28px;
-        }
-
-        .hero h2 {
-            font-size: clamp(25px, 3vw, 42px);
-            font-weight: 400;
-            color: #c7c9ce;
-            margin-bottom: 18px;
-        }
-
-        .hero p {
-            color: #858991;
-            max-width: 600px;
-            font-size: 17px;
-            line-height: 1.7;
-        }
-
-        .explore {
-            display: inline-block;
-            margin-top: 35px;
-            color: #0a0a0a;
-            background: white;
-            padding: 15px 24px;
-            text-decoration: none;
-            width: fit-content;
-            font-size: 13px;
-            font-weight: 700;
-            letter-spacing: 1px;
-        }
-
-        .sections {
-            padding: 80px 6%;
-        }
-
-        .sections-title {
-            color: #767b84;
-            font-size: 12px;
-            letter-spacing: 3px;
-            margin-bottom: 30px;
-        }
-
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            border-top: 1px solid #292b30;
-            border-left: 1px solid #292b30;
-        }
-
-        .card {
-            min-height: 210px;
-            padding: 30px;
-            border-right: 1px solid #292b30;
-            border-bottom: 1px solid #292b30;
-            transition: background 0.2s;
-        }
-
-        .card:hover {
-            background: #111318;
-        }
-
-        .card-number {
-            color: #525761;
-            font-size: 11px;
-            margin-bottom: 65px;
-        }
-
-        .card h3 {
-            font-size: 22px;
-            letter-spacing: 1px;
-        }
-
-        .card p {
-            color: #747983;
-            margin-top: 10px;
-            font-size: 13px;
-            line-height: 1.5;
-        }
-
-        footer {
-            display: flex;
-            justify-content: space-between;
-            padding: 40px 6%;
-            border-top: 1px solid #24262b;
-            color: #62666e;
-            font-size: 12px;
-        }
-
-        @media (max-width: 900px) {
-            nav {
-                display: none;
-            }
-
-            .grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-
-            .hero {
-                min-height: 560px;
-            }
-        }
-
-        @media (max-width: 520px) {
-            .grid {
-                grid-template-columns: 1fr;
-            }
-
-            h1 {
-                letter-spacing: -2px;
-            }
-        }
-    </style>
 </head>
+
 
 <body>
 
-<header>
-    <div class="logo">THE MAINZ</div>
 
-    <nav>
-        <a href="#">Tech</a>
-        <a href="#">World</a>
-        <a href="#">Business</a>
-        <a href="#">Environment</a>
-        <a href="#">Travel</a>
-        <a href="#">People</a>
-        <a href="#">Life</a>
+  <!-- HEADER -->
+
+  <header
+    class="site-header"
+    id="siteHeader"
+  >
+
+    <div class="container header-inner">
+
+      <a
+        class="brand"
+        href="#"
+      >
+        THE MAINZ
+      </a>
+
+      <nav
+        class="nav"
+        aria-label="Main navigation"
+      >
+        <a href="#tech">Tech</a>
+        <a href="#world">World</a>
+        <a href="#business">Business</a>
+        <a href="#environment">Environment</a>
+        <a href="#travel">Travel</a>
+        <a href="#people">People</a>
+        <a href="#life">Life</a>
+      </nav>
+
+      <button
+        class="search-button"
+        type="button"
+        aria-label="Search coming soon"
+      >
+        ⌕
+      </button>
+
+      <button
+        class="theme-button"
+        type="button"
+        aria-label="Light theme coming soon"
+      >
+        ☾
+      </button>
+
+      <button
+        class="mobile-menu-button"
+        type="button"
+        id="menuButton"
+        aria-label="Open menu"
+        aria-expanded="false"
+      >
+        ☰
+      </button>
+
+    </div>
+
+
+    <nav
+      class="mobile-menu"
+      id="mobileMenu"
+      aria-label="Mobile navigation"
+    >
+
+      <div class="mobile-menu-inner">
+        <a href="#tech">Tech</a>
+        <a href="#world">World</a>
+        <a href="#business">Business</a>
+        <a href="#environment">Environment</a>
+        <a href="#travel">Travel</a>
+        <a href="#people">People</a>
+        <a href="#life">Life</a>
+      </div>
+
     </nav>
 
-    <button class="theme" aria-label="Change theme">☾</button>
-</header>
+  </header>
 
-<main>
+
+
+  <main>
+
+
+    <!-- HERO -->
 
     <section class="hero">
+
+      <div
+        class="earth-photo"
+        aria-hidden="true"
+      ></div>
+
+      <div class="container hero-content">
+
         <div class="eyebrow">
-            STORIES • IDEAS • TECHNOLOGY • PEOPLE • THE WORLD
+          Curated for the curious
         </div>
 
-        <h1>THE MAINZ</h1>
+        <h1>
+          THE MAINZ
+        </h1>
 
-        <h2>Interesting things worth knowing.</h2>
+        <div class="hero-subtitle">
+          Interesting things worth knowing.
+        </div>
 
-        <p>
-            A curated view of the stories, ideas and discoveries
-            shaping technology, business, our planet and everyday life.
+        <p class="hero-copy">
+          A curated view of technology, world affairs,
+          business, our planet, remarkable people and
+          the ideas shaping everyday life.
         </p>
 
-        <a class="explore" href="#discover">EXPLORE ↓</a>
+        <div class="hero-actions hero-glass-nav">
+
+  <a
+    class="hero-glass-pill"
+    href="#featured"
+  >
+    <strong>FEATURED</strong>
+    <span>Topics</span>
+  </a>
+
+  <a
+    class="hero-glass-pill"
+    href="#latest"
+  >
+    <strong>LATEST</strong>
+    <span>Events</span>
+  </a>
+
+  <a
+    class="hero-glass-pill"
+    href="#categories"
+  >
+    <strong>EXPLORE</strong>
+    <span>Stories</span>
+  </a>
+
+</div>
+      </div>
+
     </section>
 
-    <section class="sections" id="discover">
 
-        <div class="sections-title">EXPLORE THE MAINZ</div>
 
-        <div class="grid">
+    <!-- FEATURED -->
 
-            <div class="card">
-                <div class="card-number">01</div>
-                <h3>TECH</h3>
-                <p>AI, crypto, Bitcoin, science and emerging technology.</p>
+    <section
+      class="section featured-section"
+      id="featured"
+    >
+
+      <div class="container">
+
+        <div class="section-heading">
+
+          <div>
+
+            <div class="section-kicker">
+              Editor's selection
             </div>
 
-            <div class="card">
-                <div class="card-number">02</div>
-                <h3>WORLD</h3>
-                <p>Important events and ideas shaping the world.</p>
-            </div>
+            <h2>
+              Featured
+            </h2>
 
-            <div class="card">
-                <div class="card-number">03</div>
-                <h3>BUSINESS</h3>
-                <p>Companies, markets, money and the changing economy.</p>
-            </div>
-
-            <div class="card">
-                <div class="card-number">04</div>
-                <h3>ENVIRONMENT</h3>
-                <p>Climate, energy, nature and our changing planet.</p>
-            </div>
-
-            <div class="card">
-                <div class="card-number">05</div>
-                <h3>TRAVEL</h3>
-                <p>Places, cultures, food and exploration.</p>
-            </div>
-
-            <div class="card">
-                <div class="card-number">06</div>
-                <h3>PEOPLE</h3>
-                <p>Remarkable people, stories and achievements.</p>
-            </div>
-
-            <div class="card">
-                <div class="card-number">07</div>
-                <h3>LIFE</h3>
-                <p>Health, culture, ideas and everyday living.</p>
-            </div>
+          </div>
 
         </div>
+
+      </div>
+
+
+      <div
+        class="featured-window"
+        id="featuredWindow"
+      >
+
+        <div
+          class="featured-marquee"
+          id="featuredMarquee"
+        >
+
+          <div
+            class="featured-set"
+            id="featuredSetOriginal"
+          >
+
+            <!-- ENVIRONMENT -->
+
+            <article class="featured-card">
+
+              <div
+                class="featured-thumbnail thumb-environment"
+                aria-hidden="true"
+              ></div>
+
+              <div class="featured-card-body">
+
+                <div class="featured-category">
+                  Environment
+                </div>
+
+                <h3>
+                  A cleaner, more resilient planet is possible
+                </h3>
+
+                <p>
+                  Innovation and local action are reshaping
+                  the path toward a sustainable future.
+                </p>
+
+                <div class="featured-meta">
+                  <span>The Mainz</span>
+                  <span>Coming soon</span>
+                </div>
+
+              </div>
+
+            </article>
+
+
+            <!-- TECH -->
+
+            <article class="featured-card">
+
+              <div
+                class="featured-thumbnail thumb-tech"
+                aria-hidden="true"
+              ></div>
+
+              <div class="featured-card-body">
+
+                <div class="featured-category">
+                  Tech
+                </div>
+
+                <h3>
+                  The technologies quietly changing daily life
+                </h3>
+
+                <p>
+                  Beyond the hype, practical technologies
+                  are becoming part of the real world.
+                </p>
+
+                <div class="featured-meta">
+                  <span>The Mainz</span>
+                  <span>Coming soon</span>
+                </div>
+
+              </div>
+
+            </article>
+
+
+            <!-- WORLD -->
+
+            <article class="featured-card">
+
+              <div
+                class="featured-thumbnail thumb-world"
+                aria-hidden="true"
+              ></div>
+
+              <div class="featured-card-body">
+
+                <div class="featured-category">
+                  World
+                </div>
+
+                <h3>
+                  Global stories that deserve more context
+                </h3>
+
+                <p>
+                  A closer look at events and ideas shaping
+                  communities around the world.
+                </p>
+
+                <div class="featured-meta">
+                  <span>The Mainz</span>
+                  <span>Coming soon</span>
+                </div>
+
+              </div>
+
+            </article>
+
+
+            <!-- TRAVEL -->
+
+            <article class="featured-card">
+
+              <div
+                class="featured-thumbnail thumb-travel"
+                aria-hidden="true"
+              ></div>
+
+              <div class="featured-card-body">
+
+                <div class="featured-category">
+                  Travel
+                </div>
+
+                <h3>
+                  Remarkable places beyond the familiar route
+                </h3>
+
+                <p>
+                  Destinations, cultures and experiences
+                  worth discovering thoughtfully.
+                </p>
+
+                <div class="featured-meta">
+                  <span>The Mainz</span>
+                  <span>Coming soon</span>
+                </div>
+
+              </div>
+
+            </article>
+
+
+            <!-- BUSINESS -->
+
+            <article class="featured-card">
+
+              <div
+                class="featured-thumbnail thumb-business"
+                aria-hidden="true"
+              ></div>
+
+              <div class="featured-card-body">
+
+                <div class="featured-category">
+                  Business
+                </div>
+
+                <h3>
+                  The ideas reshaping business and markets
+                </h3>
+
+                <p>
+                  Companies, industries and economic shifts
+                  worth understanding beyond the headlines.
+                </p>
+
+                <div class="featured-meta">
+                  <span>The Mainz</span>
+                  <span>Coming soon</span>
+                </div>
+
+              </div>
+
+            </article>
+
+
+            <!-- PEOPLE -->
+
+            <article class="featured-card">
+
+              <div
+                class="featured-thumbnail thumb-people"
+                aria-hidden="true"
+              ></div>
+
+              <div class="featured-card-body">
+
+                <div class="featured-category">
+                  People
+                </div>
+
+                <h3>
+                  The people behind remarkable ideas
+                </h3>
+
+                <p>
+                  Human stories about people building,
+                  discovering and creating.
+                </p>
+
+                <div class="featured-meta">
+                  <span>The Mainz</span>
+                  <span>Coming soon</span>
+                </div>
+
+              </div>
+
+            </article>
+
+
+            <!-- LIFE -->
+
+            <article class="featured-card">
+
+              <div
+                class="featured-thumbnail thumb-life"
+                aria-hidden="true"
+              ></div>
+
+              <div class="featured-card-body">
+
+                <div class="featured-category">
+                  Life
+                </div>
+
+                <h3>
+                  Ideas for living a more interesting life
+                </h3>
+
+                <p>
+                  Health, culture, habits and discoveries
+                  influencing everyday life.
+                </p>
+
+                <div class="featured-meta">
+                  <span>The Mainz</span>
+                  <span>Coming soon</span>
+                </div>
+
+              </div>
+
+            </article>
+
+          </div>
+
+
+          <div
+            class="featured-set"
+            id="featuredSetDuplicate"
+            aria-hidden="true"
+          ></div>
+
+        </div>
+
+      </div>
+
     </section>
 
-</main>
 
-<footer>
-    <div>THE MAINZ</div>
-    <div>Interesting things worth knowing.</div>
-</footer>
+
+    <!-- LATEST -->
+
+    <section
+      class="section latest-section"
+      id="latest"
+    >
+
+      <div class="container">
+
+        <div class="latest-header">
+
+          <div>
+
+            <div class="section-kicker">
+              Across The Mainz
+            </div>
+
+            <h2>
+              Latest
+            </h2>
+
+          </div>
+
+          <span class="latest-count">
+            7 latest stories
+          </span>
+
+        </div>
+
+
+        <!-- CATEGORY PILLS -->
+
+        <nav
+          class="latest-filters"
+          aria-label="Latest story categories"
+        >
+
+          <button
+            class="latest-filter active"
+            type="button"
+            data-category="all"
+          >
+            All
+          </button>
+
+          <button
+            class="latest-filter"
+            type="button"
+            data-category="tech"
+          >
+            Tech
+          </button>
+
+          <button
+            class="latest-filter"
+            type="button"
+            data-category="world"
+          >
+            World
+          </button>
+
+          <button
+            class="latest-filter"
+            type="button"
+            data-category="business"
+          >
+            Business
+          </button>
+
+          <button
+            class="latest-filter"
+            type="button"
+            data-category="environment"
+          >
+            Environment
+          </button>
+
+          <button
+            class="latest-filter"
+            type="button"
+            data-category="travel"
+          >
+            Travel
+          </button>
+
+          <button
+            class="latest-filter"
+            type="button"
+            data-category="people"
+          >
+            People
+          </button>
+
+          <button
+            class="latest-filter"
+            type="button"
+            data-category="life"
+          >
+            Life
+          </button>
+
+        </nav>
+
+
+        <!-- main.js renders seven stories here -->
+
+        <div
+          class="latest-list"
+          id="latestList"
+        ></div>
+
+      </div>
+
+    </section>
+
+
+
+    <!-- EXPLORE -->
+
+    <section
+      class="section explore-section"
+      id="categories"
+    >
+
+      <div class="container">
+
+        <div class="explore-header">
+
+          <div>
+
+            <div class="section-kicker">
+              Discover
+            </div>
+
+            <h2>
+              Explore The Mainz
+            </h2>
+
+          </div>
+
+          <span class="explore-hint">
+            Choose a direction
+          </span>
+
+        </div>
+
+
+        <div
+          class="explore-list"
+          id="exploreList"
+        >
+
+          <!-- 01 TECH -->
+
+          <a
+            class="explore-row"
+            href="#latest"
+            data-explore="tech"
+          >
+
+            <span class="explore-number">
+              01
+            </span>
+
+            <span class="explore-name">
+              TECH
+            </span>
+
+            <span class="explore-description">
+              AI, computing, science and emerging technology.
+            </span>
+
+            <span class="explore-arrow">
+              →
+            </span>
+
+          </a>
+
+
+          <!-- 02 WORLD -->
+
+          <a
+            class="explore-row"
+            href="#latest"
+            data-explore="world"
+          >
+
+            <span class="explore-number">
+              02
+            </span>
+
+            <span class="explore-name">
+              WORLD
+            </span>
+
+            <span class="explore-description">
+              Global affairs and ideas shaping a changing world.
+            </span>
+
+            <span class="explore-arrow">
+              →
+            </span>
+
+          </a>
+
+
+          <!-- 03 BUSINESS -->
+
+          <a
+            class="explore-row"
+            href="#latest"
+            data-explore="business"
+          >
+
+            <span class="explore-number">
+              03
+            </span>
+
+            <span class="explore-name">
+              BUSINESS
+            </span>
+
+            <span class="explore-description">
+              Companies, markets, startups and the economy.
+            </span>
+
+            <span class="explore-arrow">
+              →
+            </span>
+
+          </a>
+
+
+          <!-- 04 ENVIRONMENT -->
+
+          <a
+            class="explore-row"
+            href="#latest"
+            data-explore="environment"
+          >
+
+            <span class="explore-number">
+              04
+            </span>
+
+            <span class="explore-name">
+              ENVIRONMENT
+            </span>
+
+            <span class="explore-description">
+              Climate, energy, nature and our changing planet.
+            </span>
+
+            <span class="explore-arrow">
+              →
+            </span>
+
+          </a>
+
+
+          <!-- 05 TRAVEL -->
+
+          <a
+            class="explore-row"
+            href="#latest"
+            data-explore="travel"
+          >
+
+            <span class="explore-number">
+              05
+            </span>
+
+            <span class="explore-name">
+              TRAVEL
+            </span>
+
+            <span class="explore-description">
+              Places, culture, food and exploration.
+            </span>
+
+            <span class="explore-arrow">
+              →
+            </span>
+
+          </a>
+
+
+          <!-- 06 PEOPLE -->
+
+          <a
+            class="explore-row"
+            href="#latest"
+            data-explore="people"
+          >
+
+            <span class="explore-number">
+              06
+            </span>
+
+            <span class="explore-name">
+              PEOPLE
+            </span>
+
+            <span class="explore-description">
+              Remarkable people, ideas and human stories.
+            </span>
+
+            <span class="explore-arrow">
+              →
+            </span>
+
+          </a>
+
+
+          <!-- 07 LIFE -->
+
+          <a
+            class="explore-row"
+            href="#latest"
+            data-explore="life"
+          >
+
+            <span class="explore-number">
+              07
+            </span>
+
+            <span class="explore-name">
+              LIFE
+            </span>
+
+            <span class="explore-description">
+              Health, culture, habits and everyday living.
+            </span>
+
+            <span class="explore-arrow">
+              →
+            </span>
+
+          </a>
+
+
+          <!-- 08 MORE -->
+
+          <a
+            class="explore-row"
+            href="#latest"
+            data-explore="all"
+          >
+
+            <span class="explore-number">
+              08
+            </span>
+
+            <span class="explore-name">
+              MORE
+            </span>
+
+            <span class="explore-description">
+              Interesting things that refuse to fit neatly into a box.
+            </span>
+
+            <span class="explore-arrow">
+              →
+            </span>
+
+          </a>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+
+    <!-- MANIFESTO -->
+
+    <section class="manifesto">
+
+      <div class="container">
+
+        <p>
+          Less noise. More context.<br>
+          Stories worth your attention.
+        </p>
+
+        <small>
+          Interesting things worth knowing
+        </small>
+
+      </div>
+
+    </section>
+
+
+  </main>
+
+
+
+  <!-- FOOTER -->
+
+  <footer>
+
+    <div class="container">
+
+      <div class="footer-top">
+
+        <div>
+
+          <div class="footer-brand">
+            THE MAINZ
+          </div>
+
+          <div class="footer-tagline">
+            Interesting things worth knowing.
+          </div>
+
+        </div>
+
+
+        <div class="footer-links">
+
+          <a href="#tech">Tech</a>
+          <a href="#world">World</a>
+          <a href="#business">Business</a>
+          <a href="#environment">Environment</a>
+          <a href="#travel">Travel</a>
+          <a href="#people">People</a>
+          <a href="#life">Life</a>
+
+        </div>
+
+      </div>
+
+
+      <div class="footer-bottom">
+
+        <span>
+          © THE MAINZ
+        </span>
+
+        <span>
+          A curated publication.
+        </span>
+
+      </div>
+
+    </div>
+
+  </footer>
+
+
+
+  <!-- JAVASCRIPT MODULES -->
+
+  <script
+    src="js/header.js"
+    defer
+  ></script>
+
+  <script
+  src="js/hero.js"
+  defer
+></script>
+
+  <script
+    src="js/featured.js"
+    defer
+  ></script>
+
+  <!-- Latest data must load before main.js -->
+
+  <script
+    src="js/latest-data.js"
+    defer
+  ></script>
+
+  <script
+    src="js/main.js"
+    defer
+  ></script>
+
+  <!-- Explore animation and category connection -->
+
+  <script
+    src="js/categories.js"
+    defer
+  ></script>
+
 
 </body>
+
 </html>
+

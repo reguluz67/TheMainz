@@ -1,0 +1,1139 @@
+/* =====================================================
+   HERO
+   ===================================================== */
+
+.hero {
+  position: relative;
+
+  height: 620px;
+
+  overflow: hidden;
+
+  background: #05070a;
+
+  border-bottom:
+    1px solid var(--line);
+}
+
+
+/* =====================================================
+   STATIC EARTH PHOTO
+   ===================================================== */
+
+.earth-photo {
+  position: absolute;
+
+  z-index: 1;
+
+  /*
+    Start the image much farther left.
+
+    This gives us plenty of overlap so the
+    photograph can dissolve gradually into
+    the black hero instead of producing a
+    visible vertical edge.
+  */
+
+  top: 64px;
+  right: -70px;
+  left: 28%;
+
+  height:
+    calc(100% - 64px);
+
+  background-image:
+    url("../earth-hero.png");
+
+  background-repeat:
+    no-repeat;
+
+  background-size:
+    auto 100%;
+
+  background-position:
+    right center;
+}
+
+
+/* =====================================================
+   LEFT-SIDE PHOTO FADE
+   ===================================================== */
+
+.earth-photo::before {
+  content: "";
+
+  position: absolute;
+
+  z-index: 2;
+
+  inset: 0;
+
+  /*
+    This covers the unwanted white fragment
+    at the left of the source image and gives
+    the Earth a much longer, softer transition
+    into the hero background.
+  */
+
+  background:
+    linear-gradient(
+      90deg,
+
+      #05070a 0%,
+
+      #05070a 12%,
+
+      rgba(5, 7, 10, 0.98) 18%,
+
+      rgba(5, 7, 10, 0.93) 25%,
+
+      rgba(5, 7, 10, 0.78) 34%,
+
+      rgba(5, 7, 10, 0.50) 43%,
+
+      rgba(5, 7, 10, 0.24) 51%,
+
+      rgba(5, 7, 10, 0.08) 58%,
+
+      transparent 66%
+    );
+
+  pointer-events: none;
+}
+
+
+/* =====================================================
+   BOTTOM PHOTO BLEND
+   ===================================================== */
+
+.earth-photo::after {
+  content: "";
+
+  position: absolute;
+
+  z-index: 3;
+
+  left: 0;
+  right: 0;
+  bottom: 0;
+
+  height: 55px;
+
+  background:
+    linear-gradient(
+      to bottom,
+
+      transparent,
+
+      rgba(5, 7, 10, 0.18)
+    );
+
+  pointer-events: none;
+}
+
+
+/* =====================================================
+   HERO CONTENT
+   ===================================================== */
+
+.hero-content {
+  position: relative;
+
+  z-index: 5;
+
+  height: 100%;
+
+  display: flex;
+
+  flex-direction: column;
+
+  justify-content: center;
+
+  padding-top: 58px;
+}
+
+
+/* =====================================================
+   EYEBROW
+   ===================================================== */
+
+.eyebrow {
+  display: flex;
+
+  align-items: center;
+
+  gap: 12px;
+
+  margin-bottom: 19px;
+
+  color: #a2a8b3;
+
+  font-size: 10px;
+
+  font-weight: 750;
+
+  letter-spacing: 2.5px;
+
+  text-transform: uppercase;
+}
+
+
+.eyebrow::before {
+  content: "";
+
+  width: 30px;
+  height: 1px;
+
+  background:
+    var(--accent);
+}
+
+
+/* =====================================================
+   TITLE
+   ===================================================== */
+
+.hero h1 {
+  max-width: 760px;
+
+  color: #faf9f5;
+
+  font-size:
+    clamp(
+      64px,
+      7vw,
+      96px
+    );
+
+  font-weight: 850;
+
+  line-height: 0.9;
+
+  letter-spacing: -5px;
+}
+
+
+/* =====================================================
+   SUBTITLE
+   ===================================================== */
+
+.hero-subtitle {
+  margin-top: 24px;
+
+  color: #e2e3e5;
+
+  font-size:
+    clamp(
+      23px,
+      2vw,
+      29px
+    );
+
+  line-height: 1.15;
+
+  letter-spacing: -0.5px;
+}
+
+
+/* =====================================================
+   DESCRIPTION
+   ===================================================== */
+
+.hero-copy {
+  width:
+    min(
+      100%,
+      560px
+    );
+
+  margin-top: 16px;
+
+  color: #9198a3;
+
+  font-size: 14px;
+
+  line-height: 1.65;
+}
+
+
+/* =====================================================
+   HERO ACTIONS
+   ===================================================== */
+
+.hero-actions {
+  display: flex;
+
+  align-items: center;
+
+  gap: 26px;
+
+  margin-top: 26px;
+}
+
+
+.primary-button {
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 12px;
+
+  padding:
+    13px 18px;
+
+  background:
+    #f7f6f2;
+
+  color:
+    #07090c;
+
+  font-size:
+    10px;
+
+  font-weight:
+    850;
+
+  letter-spacing:
+    1.2px;
+
+  text-transform:
+    uppercase;
+
+  transition:
+    transform 0.2s ease,
+    background 0.2s ease;
+}
+
+
+.primary-button:hover {
+  transform:
+    translateY(-2px);
+
+  background:
+    white;
+}
+
+
+.secondary-link {
+  color:
+    #b8bdc6;
+
+  font-size:
+    10px;
+
+  font-weight:
+    800;
+
+  letter-spacing:
+    1.2px;
+
+  text-transform:
+    uppercase;
+}
+
+
+/* =====================================================
+   SCROLL INDICATOR
+   ===================================================== */
+
+.scroll-indicator {
+  position: absolute;
+
+  z-index: 6;
+
+  left: 28px;
+  bottom: 39px;
+
+  color:
+    rgba(
+      190,
+      197,
+      209,
+      0.66
+    );
+
+  font-size:
+    8px;
+
+  font-weight:
+    700;
+
+  letter-spacing:
+    2px;
+
+  text-transform:
+    uppercase;
+}
+
+
+.scroll-line {
+  width: 1px;
+  height: 26px;
+
+  margin:
+    10px auto 0;
+
+  background:
+    rgba(
+      190,
+      197,
+      209,
+      0.35
+    );
+}
+
+/* =====================================================
+   HERO GLASS NAVIGATION
+   ===================================================== */
+
+.hero-glass-nav {
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+
+  margin-top: 28px;
+}
+
+
+/* =====================================================
+   GLASS PILL
+   ===================================================== */
+
+.hero-glass-pill {
+  position: relative;
+
+  min-width: 150px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 7px;
+
+  padding:
+    12px 18px;
+
+  overflow: hidden;
+
+  border:
+    1px solid rgba(255, 255, 255, 0.15);
+
+  border-radius:
+    999px;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.09),
+      rgba(255, 255, 255, 0.025)
+    );
+
+  backdrop-filter:
+    blur(14px);
+
+  -webkit-backdrop-filter:
+    blur(14px);
+
+  box-shadow:
+    inset 0 1px 0
+      rgba(255, 255, 255, 0.07),
+
+    0 8px 28px
+      rgba(0, 0, 0, 0.16);
+
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    background 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+
+/* =====================================================
+   PRIMARY WORD
+   ===================================================== */
+
+.hero-glass-pill strong {
+  position: relative;
+
+  z-index: 2;
+
+  color:
+    #f6f6f3;
+
+  font-size:
+    9px;
+
+  font-weight:
+    850;
+
+  letter-spacing:
+    1.25px;
+}
+
+
+/* =====================================================
+   SECONDARY WORD
+   ===================================================== */
+
+.hero-glass-pill span {
+  position: relative;
+
+  z-index: 2;
+
+  color:
+    #7e8691;
+
+  font-size:
+    9px;
+
+  font-weight:
+    700;
+
+  letter-spacing:
+    0.4px;
+
+  transition:
+    color 0.25s ease;
+}
+
+
+/* =====================================================
+   SUBTLE GLASS SHINE
+   ===================================================== */
+
+.hero-glass-pill::before {
+  content: "";
+
+  position: absolute;
+
+  top: -80%;
+  left: -30%;
+
+  width: 55%;
+  height: 250%;
+
+  opacity: 0;
+
+  transform:
+    rotate(18deg)
+    translateX(-120%);
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.10),
+      transparent
+    );
+
+  transition:
+    transform 0.65s ease,
+    opacity 0.3s ease;
+}
+
+
+/* =====================================================
+   HOVER
+   ===================================================== */
+
+.hero-glass-pill:hover {
+  transform:
+    translateY(-2px);
+
+  border-color:
+    rgba(247, 147, 26, 0.55);
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(247, 147, 26, 0.10),
+      rgba(255, 255, 255, 0.035)
+    );
+
+  box-shadow:
+    inset 0 1px 0
+      rgba(255, 255, 255, 0.09),
+
+    0 0 18px
+      rgba(247, 147, 26, 0.07),
+
+    0 10px 30px
+      rgba(0, 0, 0, 0.20);
+}
+
+
+.hero-glass-pill:hover span {
+  color:
+    #F7931A;
+}
+
+
+.hero-glass-pill:hover::before {
+  opacity: 1;
+
+  transform:
+    rotate(18deg)
+    translateX(300%);
+}
+
+
+/* =====================================================
+   KEYBOARD FOCUS
+   ===================================================== */
+
+.hero-glass-pill:focus-visible {
+  outline:
+    2px solid #F7931A;
+
+  outline-offset:
+    3px;
+}
+
+
+/* =====================================================
+   MOBILE
+   ===================================================== */
+
+@media (max-width: 600px) {
+
+  .hero-glass-nav {
+    width: 100%;
+
+    display: grid;
+
+    grid-template-columns:
+      1fr;
+
+    gap: 8px;
+  }
+
+
+  .hero-glass-pill {
+    width: 100%;
+
+    min-width: 0;
+
+    justify-content:
+      flex-start;
+
+    padding:
+      11px 16px;
+  }
+
+}
+
+
+/* =====================================================
+   REDUCED MOTION
+   ===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .hero-glass-pill,
+  .hero-glass-pill::before,
+  .hero-glass-pill span {
+    transition: none;
+  }
+
+}
+
+/* =====================================================
+   CINEMATIC HERO INTRO
+   ===================================================== */
+
+
+/* =====================================================
+   EYEBROW OPENING
+   ===================================================== */
+
+.hero-intro-ready .eyebrow {
+  opacity: 0;
+
+  transform:
+    translateY(-8px);
+
+  transition:
+    opacity 0.75s ease,
+    transform 0.85s
+      cubic-bezier(
+        0.16,
+        1,
+        0.3,
+        1
+      );
+}
+
+
+.hero-intro-ready
+.eyebrow.hero-intro-visible {
+  opacity: 1;
+
+  transform:
+    translateY(0);
+}
+
+
+/* =====================================================
+   EARTH EMERGENCE
+   ===================================================== */
+
+.earth-photo {
+  transition:
+    opacity 1.4s ease,
+    transform 1.9s
+      cubic-bezier(0.16, 1, 0.3, 1),
+    filter 1.7s ease;
+}
+
+
+/* Closed starting state */
+
+.hero.hero-intro-ready
+.earth-photo:not(.hero-earth-visible) {
+  opacity: 0;
+
+  transform:
+    scale(1.055)
+    translateX(24px);
+
+  filter:
+    brightness(0.28)
+    saturate(0.65)
+    blur(3px);
+
+  transform-origin:
+    center right;
+}
+
+
+/* Revealed state */
+
+.hero.hero-intro-ready
+.earth-photo.hero-earth-visible {
+  opacity: 1;
+
+  transform:
+    scale(1)
+    translateX(0);
+
+  filter:
+    brightness(1)
+    saturate(1)
+    blur(0);
+}
+
+
+/* =====================================================
+   THE MAINZ CINEMATIC REVEAL
+   ===================================================== */
+
+.hero h1 {
+  position: relative;
+
+  transition:
+    opacity 1s ease,
+    transform 1.3s
+      cubic-bezier(0.16, 1, 0.3, 1),
+    filter 1.1s ease;
+}
+
+
+/* Closed starting state */
+
+.hero.hero-intro-ready
+h1:not(.hero-title-visible) {
+  opacity: 0;
+
+  transform:
+    translateY(18px)
+    scale(1.055);
+
+  filter:
+    blur(10px);
+
+  transform-origin:
+    left center;
+}
+
+
+/* Revealed state */
+
+.hero.hero-intro-ready
+h1.hero-title-visible {
+  opacity: 1;
+
+  transform:
+    translateY(0)
+    scale(1);
+
+  filter:
+    blur(0);
+
+  background:
+    linear-gradient(
+      105deg,
+      #faf9f5 0%,
+      #faf9f5 37%,
+      #ffffff 45%,
+      #d7ddff 50%,
+      #ffffff 55%,
+      #faf9f5 63%,
+      #faf9f5 100%
+    );
+
+  background-size:
+    250% 100%;
+
+  background-position:
+    100% 0;
+
+  -webkit-background-clip:
+    text;
+
+  background-clip:
+    text;
+
+  color:
+    transparent;
+
+  animation:
+    hero-title-light-sweep
+    1.55s
+    cubic-bezier(0.16, 1, 0.3, 1)
+    0.18s
+    forwards;
+}
+
+
+@keyframes hero-title-light-sweep {
+
+  from {
+    background-position:
+      100% 0;
+  }
+
+  to {
+    background-position:
+      -20% 0;
+  }
+
+}
+
+
+/* =====================================================
+   ONE-TIME TITLE LIGHT SWEEP
+   ===================================================== */
+
+/*
+  A restrained exposure sweep across
+  THE MAINZ as the title resolves.
+*/
+
+.hero-intro-ready
+.hero h1.hero-title-visible {
+  background:
+    linear-gradient(
+      105deg,
+      #faf9f5 0%,
+      #faf9f5 37%,
+      #ffffff 45%,
+      #d7ddff 50%,
+      #ffffff 55%,
+      #faf9f5 63%,
+      #faf9f5 100%
+    );
+
+  background-size:
+    250% 100%;
+
+  background-position:
+    100% 0;
+
+  -webkit-background-clip:
+    text;
+
+  background-clip:
+    text;
+
+  color:
+    transparent;
+
+  animation:
+    hero-title-light-sweep
+    1.55s
+    cubic-bezier(
+      0.16,
+      1,
+      0.3,
+      1
+    )
+    0.18s
+    forwards;
+}
+
+
+@keyframes hero-title-light-sweep {
+
+  from {
+    background-position:
+      100% 0;
+  }
+
+  to {
+    background-position:
+      -20% 0;
+  }
+
+}
+
+
+/* =====================================================
+   TYPEWRITER SUBTITLE
+   ===================================================== */
+
+.hero-subtitle {
+  position: relative;
+
+  min-height:
+    1.25em;
+}
+
+
+/*
+  BTC-orange typing caret.
+*/
+
+.hero-subtitle.hero-typing::after {
+  content: "";
+
+  display:
+    inline-block;
+
+  width: 2px;
+  height: 0.9em;
+
+  margin-left:
+    6px;
+
+  vertical-align:
+    -0.05em;
+
+  background:
+    #F7931A;
+
+  animation:
+    hero-caret-blink
+    0.72s
+    steps(1)
+    infinite;
+}
+
+
+@keyframes hero-caret-blink {
+
+  0%,
+  48% {
+    opacity: 1;
+  }
+
+  49%,
+  100% {
+    opacity: 0;
+  }
+
+}
+
+
+/* =====================================================
+   DESCRIPTION FLOAT-IN
+   ===================================================== */
+
+.hero-intro-ready .hero-copy {
+  transition:
+  opacity 1.15s ease,
+
+  transform 1.35s
+    cubic-bezier(
+      0.16,
+      1,
+      0.3,
+      1
+    );
+}
+
+
+.hero-intro-ready
+.hero-copy.hero-copy-visible {
+  opacity: 1;
+
+  transform:
+    translateY(0);
+}
+
+
+/* =====================================================
+   HERO GLASS NAV FLOAT-IN
+   ===================================================== */
+
+.hero-intro-ready
+.hero-glass-nav {
+  transition:
+  opacity 1.05s ease,
+
+  transform 1.3s
+    cubic-bezier(
+      0.16,
+      1,
+      0.3,
+      1
+    );
+}
+
+
+.hero-intro-ready
+.hero-glass-nav.hero-nav-visible {
+  opacity: 1;
+
+  transform:
+    translateY(0);
+}
+
+
+/* =====================================================
+   REDUCED MOTION
+   ===================================================== */
+
+@media (
+  prefers-reduced-motion: reduce
+) {
+
+  .hero-intro-ready .eyebrow,
+  .hero-intro-ready .earth-photo,
+  .hero.hero-intro-ready .hero h1,
+  .hero-intro-ready .hero-copy,
+  .hero-intro-ready .hero-glass-nav {
+    opacity: 1;
+
+    transform: none;
+
+    filter: none;
+
+    transition: none;
+
+    animation: none;
+  }
+
+
+  .hero-intro-ready
+  .hero h1 {
+    color:
+      #faf9f5;
+
+    background:
+      none;
+  }
+
+
+  .hero-subtitle.hero-typing::after {
+    display: none;
+
+    animation: none;
+  }
+
+}
+
+/* =====================================================
+   HERO SEQUENCE VISIBILITY FIX
+   ===================================================== */
+
+/*
+  Prevent the original HTML subtitle from
+  flashing before JavaScript starts typing.
+
+  Visibility preserves its layout space,
+  so the Hero does not jump vertically.
+*/
+
+.hero-subtitle {
+  visibility: hidden;
+}
+
+
+/*
+  hero.js enables the subtitle only when
+  THE MAINZ + Earth have finished revealing.
+*/
+
+.hero-subtitle.hero-subtitle-active {
+  visibility: visible;
+}
+
+
+/*
+  Keep the description completely hidden
+  until typing has finished.
+*/
+
+.hero-intro-ready .hero-copy {
+  opacity: 0;
+
+  visibility: hidden;
+
+  transform:
+    translateY(24px);
+}
+
+
+.hero-intro-ready
+.hero-copy.hero-copy-visible {
+  opacity: 1;
+
+  visibility: visible;
+
+  transform:
+    translateY(0);
+}
+
+
+/*
+  Same principle for the navigation:
+  it stays completely absent visually
+  until its turn in the sequence.
+*/
+
+.hero-intro-ready
+.hero-glass-nav {
+  opacity: 0;
+
+  visibility: hidden;
+
+  transform:
+    translateY(22px);
+}
+
+
+.hero-intro-ready
+.hero-glass-nav.hero-nav-visible {
+  opacity: 1;
+
+  visibility: visible;
+
+  transform:
+    translateY(0);
+}
+
+
+/* Reduced motion must remain immediately readable */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .hero-subtitle,
+  .hero-subtitle.hero-subtitle-active,
+  .hero-intro-ready .hero-copy,
+  .hero-intro-ready .hero-glass-nav {
+    visibility: visible;
+  }
+
+}

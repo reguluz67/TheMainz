@@ -1,0 +1,502 @@
+/* =====================================================
+   THE MAINZ
+   EXPLORE / CATEGORY NAVIGATOR
+   ===================================================== */
+
+.explore-section {
+  position: relative;
+
+  overflow: hidden;
+}
+
+
+/* =====================================================
+   HEADER
+   ===================================================== */
+
+.explore-header {
+  display: flex;
+
+  align-items: flex-end;
+  justify-content: space-between;
+
+  gap: 24px;
+
+  margin-bottom: 24px;
+}
+
+
+.explore-header h2 {
+  font-size: 31px;
+
+  line-height: 1;
+
+  letter-spacing: -1px;
+}
+
+
+.explore-hint {
+  color: #666e79;
+
+  font-size: 9px;
+  font-weight: 750;
+
+  letter-spacing: 1.4px;
+
+  text-transform: uppercase;
+}
+
+
+/* =====================================================
+   CATEGORY LIST
+   ===================================================== */
+
+.explore-list {
+  position: relative;
+
+  border-top:
+    1px solid var(--line);
+}
+
+
+/* =====================================================
+   CATEGORY ROW
+   ===================================================== */
+
+.explore-row {
+  position: relative;
+
+  display: grid;
+
+  grid-template-columns:
+    58px 190px minmax(0, 1fr) 40px;
+
+  align-items: center;
+
+  gap: 20px;
+
+  min-height: 74px;
+
+  padding:
+    0 16px;
+
+  overflow: hidden;
+
+  border-bottom:
+    1px solid var(--line);
+
+  background:
+    transparent;
+
+  transition:
+    background 0.35s ease,
+    min-height 0.35s
+      cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+
+/* Atmospheric layer */
+
+.explore-row::before {
+  content: "";
+
+  position: absolute;
+
+  inset: 0;
+
+  opacity: 0;
+
+  pointer-events: none;
+
+  transform:
+    translateX(-8%);
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(247, 147, 26, 0.07),
+      rgba(247, 147, 26, 0.018) 45%,
+      transparent 75%
+    );
+
+  transition:
+    opacity 0.35s ease,
+    transform 0.5s
+      cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+
+.explore-row:hover {
+  min-height: 84px;
+
+  background:
+    rgba(255, 255, 255, 0.014);
+}
+
+
+.explore-row:hover::before {
+  opacity: 1;
+
+  transform:
+    translateX(0);
+}
+
+
+/* =====================================================
+   NUMBER
+   ===================================================== */
+
+.explore-number {
+  position: relative;
+
+  z-index: 2;
+
+  color: #555d68;
+
+  font-size: 9px;
+  font-weight: 800;
+
+  letter-spacing: 1.2px;
+
+  transition:
+    color 0.3s ease,
+    transform 0.3s ease;
+}
+
+
+.explore-row:hover
+.explore-number {
+  color: #F7931A;
+
+  transform:
+    translateX(3px);
+}
+
+
+/* =====================================================
+   CATEGORY NAME
+   ===================================================== */
+
+.explore-name {
+  position: relative;
+
+  z-index: 2;
+
+  color: #e5e6e8;
+
+  font-size: 17px;
+  font-weight: 800;
+
+  letter-spacing: 0.7px;
+
+  transition:
+    color 0.3s ease,
+    transform 0.35s
+      cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+
+.explore-row:hover
+.explore-name {
+  color: #ffffff;
+
+  transform:
+    translateX(7px);
+}
+
+
+/* =====================================================
+   DESCRIPTION
+   ===================================================== */
+
+.explore-description {
+  position: relative;
+
+  z-index: 2;
+
+  color: #6f7782;
+
+  font-size: 11px;
+
+  line-height: 1.45;
+
+  transition:
+    color 0.3s ease,
+    transform 0.35s ease;
+}
+
+
+.explore-row:hover
+.explore-description {
+  color: #a6acb5;
+
+  transform:
+    translateX(4px);
+}
+
+
+/* =====================================================
+   ARROW
+   ===================================================== */
+
+.explore-arrow {
+  position: relative;
+
+  z-index: 2;
+
+  justify-self: end;
+
+  color: #525a65;
+
+  font-size: 18px;
+
+  transition:
+    color 0.3s ease,
+    transform 0.35s
+      cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+
+.explore-row:hover
+.explore-arrow {
+  color: #F7931A;
+
+  transform:
+    translateX(5px);
+}
+
+
+/* =====================================================
+   TOP / BOTTOM EDGE DETAIL
+   ===================================================== */
+
+.explore-row::after {
+  content: "";
+
+  position: absolute;
+
+  left: 0;
+  bottom: -1px;
+
+  width: 0;
+  height: 1px;
+
+  background:
+    linear-gradient(
+      90deg,
+      #F7931A,
+      rgba(247, 147, 26, 0.15),
+      transparent
+    );
+
+  transition:
+    width 0.55s
+      cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+
+.explore-row:hover::after {
+  width: 72%;
+}
+
+
+/* =====================================================
+   TABLET
+   ===================================================== */
+
+@media (max-width: 900px) {
+
+  .explore-row {
+    grid-template-columns:
+      48px 150px minmax(0, 1fr) 34px;
+
+    gap: 15px;
+
+    min-height: 70px;
+
+    padding:
+      0 12px;
+  }
+
+
+  .explore-row:hover {
+    min-height: 78px;
+  }
+
+
+  .explore-name {
+    font-size: 16px;
+  }
+
+}
+
+
+/* =====================================================
+   MOBILE
+   ===================================================== */
+
+@media (max-width: 600px) {
+
+  .explore-header {
+    margin-bottom: 18px;
+  }
+
+
+  .explore-header h2 {
+    font-size: 27px;
+  }
+
+
+  .explore-hint {
+    display: none;
+  }
+
+
+  .explore-row {
+    grid-template-columns:
+      35px minmax(0, 1fr) 28px;
+
+    grid-template-areas:
+      "number name arrow"
+      "number description arrow";
+
+    gap:
+      2px 10px;
+
+    min-height: 76px;
+
+    padding:
+      11px 7px;
+  }
+
+
+  .explore-row:hover {
+    min-height: 76px;
+  }
+
+
+  .explore-number {
+    grid-area: number;
+
+    align-self: start;
+
+    padding-top: 4px;
+  }
+
+
+  .explore-name {
+    grid-area: name;
+
+    font-size: 15px;
+  }
+
+
+  .explore-description {
+    grid-area: description;
+
+    font-size: 10px;
+  }
+
+
+  .explore-arrow {
+    grid-area: arrow;
+
+    align-self: center;
+
+    font-size: 16px;
+  }
+
+
+  .explore-row:hover
+  .explore-name,
+
+  .explore-row:hover
+  .explore-description,
+
+  .explore-row:hover
+  .explore-number,
+
+  .explore-row:hover
+  .explore-arrow {
+    transform: none;
+  }
+
+}
+
+
+/* =====================================================
+   REDUCED MOTION
+   ===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .explore-row,
+  .explore-row::before,
+  .explore-row::after,
+  .explore-number,
+  .explore-name,
+  .explore-description,
+  .explore-arrow {
+    transition: none;
+  }
+
+}
+
+/* =====================================================
+   EXPLORE LEFT → RIGHT REVEAL
+   ===================================================== */
+
+.explore-row.explore-hidden {
+  opacity: 0;
+
+  transform:
+    translateX(-52px);
+
+  filter:
+    blur(1px);
+}
+
+
+.explore-row.explore-visible {
+  opacity: 1;
+
+  transform:
+    translateX(0);
+
+  filter:
+    blur(0);
+
+  transition:
+    opacity 520ms
+      ease-out
+      var(--explore-delay, 0ms),
+
+    transform 720ms
+      cubic-bezier(
+        0.16,
+        1,
+        0.3,
+        1
+      )
+      var(--explore-delay, 0ms),
+
+    filter 420ms
+      ease-out
+      var(--explore-delay, 0ms);
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+
+  .explore-row.explore-hidden,
+  .explore-row.explore-visible {
+    opacity: 1;
+
+    transform: none;
+
+    filter: none;
+
+    transition: none;
+  }
+
+}

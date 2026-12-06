@@ -1,0 +1,237 @@
+/* =====================================================
+   HEADER
+   ===================================================== */
+
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+
+  z-index: 1000;
+
+  height: 64px;
+
+  background: rgba(5, 7, 10, 0.92);
+  backdrop-filter: blur(16px);
+
+  border-bottom:
+    1px solid rgba(255, 255, 255, 0.06);
+
+  opacity: 1;
+  transform: translateY(0);
+
+  transition:
+    opacity 0.45s ease,
+    transform 0.45s ease;
+}
+
+
+/* Header fades away while scrolling down */
+
+.site-header.header-hidden {
+  opacity: 0;
+  transform: translateY(-100%);
+  pointer-events: none;
+}
+
+
+.header-inner {
+  height: 64px;
+
+  display: flex;
+  align-items: center;
+
+  gap: 28px;
+}
+
+
+.brand {
+  flex-shrink: 0;
+
+  color: white;
+
+  font-size: 17px;
+  font-weight: 850;
+
+  letter-spacing: 4px;
+
+  white-space: nowrap;
+}
+
+
+/* =====================================================
+   DESKTOP NAVIGATION
+   ===================================================== */
+
+.nav {
+  margin-left: auto;
+
+  display: flex;
+  align-items: center;
+
+  gap: 22px;
+}
+
+
+.nav a {
+  color: #aab0b9;
+
+  font-size: 10px;
+  font-weight: 750;
+
+  letter-spacing: 1px;
+
+  text-transform: uppercase;
+
+  transition: color 0.2s ease;
+}
+
+
+.nav a:hover {
+  color: white;
+}
+
+
+/* =====================================================
+   HEADER BUTTONS
+   ===================================================== */
+
+.search-button,
+.theme-button {
+  display: grid;
+  place-items: center;
+
+  flex-shrink: 0;
+
+  background: transparent;
+  color: white;
+
+  cursor: pointer;
+}
+
+
+.search-button {
+  width: 34px;
+  height: 34px;
+
+  margin-left: 8px;
+
+  border: 0;
+
+  font-size: 17px;
+}
+
+
+.theme-button {
+  width: 36px;
+  height: 36px;
+
+  border:
+    1px solid #2b3340;
+
+  border-radius: 50%;
+
+  font-size: 17px;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+
+.theme-button:hover {
+  background: #10141a;
+
+  border-color: #3b4553;
+}
+
+
+/* =====================================================
+   MOBILE MENU BUTTON
+   ===================================================== */
+
+.mobile-menu-button {
+  display: none;
+
+  width: 38px;
+  height: 38px;
+
+  flex-shrink: 0;
+
+  border:
+    1px solid var(--line);
+
+  border-radius: 6px;
+
+  background: transparent;
+  color: white;
+
+  cursor: pointer;
+}
+
+
+/* =====================================================
+   MOBILE MENU PANEL
+   ===================================================== */
+
+.mobile-menu {
+  display: none;
+
+  background:
+    rgba(7, 10, 14, 0.98);
+
+  border-top:
+    1px solid var(--line);
+}
+
+
+.mobile-menu.open {
+  display: block;
+}
+
+
+.mobile-menu-inner {
+  display: grid;
+
+  grid-template-columns:
+    1fr 1fr;
+
+  gap:
+    3px 22px;
+
+  padding:
+    14px 24px 22px;
+}
+
+
+.mobile-menu a {
+  padding:
+    11px 0;
+
+  border-bottom:
+    1px solid rgba(255, 255, 255, 0.05);
+
+  color:
+    var(--text-soft);
+
+  font-size:
+    11px;
+
+  font-weight:
+    750;
+
+  letter-spacing:
+    1px;
+
+  text-transform:
+    uppercase;
+
+  transition:
+    color 0.2s ease;
+}
+
+
+.mobile-menu a:hover {
+  color: white;
+}

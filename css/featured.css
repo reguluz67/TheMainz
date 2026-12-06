@@ -1,0 +1,633 @@
+/* =====================================================
+   SHARED SECTION STRUCTURE
+   ===================================================== */
+
+.section {
+  padding: 54px 0;
+  background: var(--bg);
+
+  border-bottom:
+    1px solid var(--line);
+}
+
+.section-heading {
+  display: flex;
+
+  justify-content: space-between;
+  align-items: flex-end;
+
+  gap: 22px;
+
+  margin-bottom: 23px;
+}
+
+.section-kicker {
+  margin-bottom: 5px;
+
+  color: var(--muted);
+
+  font-size: 9px;
+  font-weight: 800;
+
+  letter-spacing: 2.4px;
+
+  text-transform: uppercase;
+}
+
+.section-heading h2 {
+  font-size: 31px;
+
+  line-height: 1;
+
+  letter-spacing: -1px;
+}
+
+
+/* =====================================================
+   FEATURED SECTION
+   ===================================================== */
+
+.featured-section {
+  overflow: hidden;
+}
+
+
+/* =====================================================
+   FEATURED HEADER
+   ===================================================== */
+
+.featured-heading-right {
+  display: flex;
+
+  align-items: center;
+
+  gap: 14px;
+}
+
+.featured-count {
+  color: #777e89;
+
+  font-size: 9px;
+  font-weight: 700;
+
+  letter-spacing: 1.3px;
+
+  text-transform: uppercase;
+}
+
+.featured-controls {
+  display: flex;
+
+  gap: 6px;
+}
+
+.featured-arrow {
+  width: 36px;
+  height: 36px;
+
+  display: grid;
+
+  place-items: center;
+
+  border:
+    1px solid var(--line);
+
+  background: transparent;
+
+  color: #cbd0d8;
+
+  cursor: pointer;
+
+  font-size: 17px;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.featured-arrow:hover {
+  background: #10141a;
+
+  border-color: #3b4553;
+
+  color: white;
+}
+
+
+/* =====================================================
+   FEATURED VIEWPORT
+   ===================================================== */
+
+.featured-window {
+  width: 100%;
+
+  overflow: hidden;
+
+  touch-action: pan-y;
+
+  cursor: grab;
+}
+
+.featured-window:active {
+  cursor: grabbing;
+}
+
+
+/* =====================================================
+   CONTINUOUS FEATURED MARQUEE
+   ===================================================== */
+
+.featured-marquee {
+  display: flex;
+
+  width: max-content;
+
+  transform: translateX(0);
+
+  will-change: transform;
+}
+
+
+/*
+  The first set contains seven unique stories.
+
+  JavaScript will make an identical second set.
+
+  That second copy allows story 7 to flow
+  seamlessly back into story 1.
+*/
+
+.featured-set {
+  display: flex;
+
+  flex-shrink: 0;
+
+  gap: 16px;
+
+  padding-right: 16px;
+}
+
+
+/* =====================================================
+   FEATURED CARD
+   ===================================================== */
+
+.featured-card {
+  width:
+    calc(
+      (
+        min(
+          calc(100vw - 48px),
+          var(--max-width)
+        ) - 48px
+      ) / 4
+    );
+
+  flex-shrink: 0;
+
+  overflow: hidden;
+
+  background: #090c10;
+
+  border:
+    1px solid var(--line);
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.featured-card:hover {
+  background: #0d1117;
+
+  border-color: #3a4351;
+}
+
+
+/* =====================================================
+   FEATURED THUMBNAILS
+   ===================================================== */
+
+.featured-thumbnail {
+  position: relative;
+
+  aspect-ratio: 1 / 0.72;
+
+  overflow: hidden;
+
+  border-bottom:
+    1px solid var(--line);
+}
+
+.featured-thumbnail::after {
+  content: "";
+
+  position: absolute;
+
+  inset: 0;
+
+  background:
+    linear-gradient(
+      to top,
+      rgba(3, 5, 8, 0.32),
+      transparent 58%
+    );
+}
+
+
+/* =====================================================
+   01 — ENVIRONMENT
+   ===================================================== */
+
+.thumb-environment {
+  background:
+    radial-gradient(
+      circle at 72% 21%,
+      rgba(255, 181, 104, 0.78),
+      transparent 8%
+    ),
+    linear-gradient(
+      165deg,
+      #d09a6b 0%,
+      #6f6f73 22%,
+      #273340 44%,
+      #111923 70%,
+      #080a0d 100%
+    );
+}
+
+.thumb-environment::before {
+  content: "";
+
+  position: absolute;
+
+  left: -7%;
+  right: -7%;
+  bottom: -6%;
+
+  height: 54%;
+
+  clip-path:
+    polygon(
+      0 78%,
+      11% 52%,
+      23% 69%,
+      37% 28%,
+      49% 62%,
+      61% 36%,
+      75% 67%,
+      88% 40%,
+      100% 72%,
+      100% 100%,
+      0 100%
+    );
+
+  background:
+    linear-gradient(
+      to bottom,
+      #283743,
+      #0a0d11
+    );
+}
+
+
+/* =====================================================
+   02 — TECH
+   ===================================================== */
+
+.thumb-tech {
+  background:
+    radial-gradient(
+      circle at 52% 42%,
+      rgba(101, 132, 255, 0.69),
+      transparent 8%
+    ),
+    radial-gradient(
+      circle at 52% 42%,
+      rgba(66, 94, 210, 0.26),
+      transparent 34%
+    ),
+    linear-gradient(
+      135deg,
+      #111a33,
+      #07090e 70%
+    );
+}
+
+.thumb-tech::before {
+  content: "";
+
+  position: absolute;
+
+  inset: 19%;
+
+  border:
+    1px solid
+    rgba(151, 174, 255, 0.34);
+
+  transform:
+    rotate(-10deg);
+}
+
+
+/* =====================================================
+   03 — WORLD
+   ===================================================== */
+
+.thumb-world {
+  background:
+    radial-gradient(
+      circle at 62% 44%,
+      rgba(84, 150, 178, 0.46),
+      transparent 24%
+    ),
+    radial-gradient(
+      circle at 37% 57%,
+      rgba(50, 93, 116, 0.34),
+      transparent 18%
+    ),
+    linear-gradient(
+      145deg,
+      #142024,
+      #06090b 73%
+    );
+}
+
+.thumb-world::before {
+  content: "";
+
+  position: absolute;
+
+  width: 60%;
+
+  aspect-ratio: 1;
+
+  left: 20%;
+  top: 10%;
+
+  border:
+    1px solid
+    rgba(142, 194, 214, 0.27);
+
+  border-radius: 50%;
+}
+
+
+/* =====================================================
+   04 — TRAVEL
+   ===================================================== */
+
+.thumb-travel {
+  background:
+    radial-gradient(
+      circle at 67% 26%,
+      rgba(239, 154, 89, 0.68),
+      transparent 10%
+    ),
+    linear-gradient(
+      150deg,
+      #82543b 0%,
+      #35241e 30%,
+      #171311 59%,
+      #08090a 100%
+    );
+}
+
+.thumb-travel::before {
+  content: "";
+
+  position: absolute;
+
+  left: -5%;
+  right: -5%;
+  bottom: -10%;
+
+  height: 58%;
+
+  clip-path:
+    polygon(
+      0 64%,
+      19% 34%,
+      34% 50%,
+      51% 17%,
+      66% 53%,
+      82% 29%,
+      100% 65%,
+      100% 100%,
+      0 100%
+    );
+
+  background:
+    linear-gradient(
+      to bottom,
+      #513929,
+      #0a0909
+    );
+}
+
+
+/* =====================================================
+   05 — BUSINESS
+   ===================================================== */
+
+.thumb-business {
+  background:
+    linear-gradient(
+      160deg,
+      #18202b,
+      #080a0d 70%
+    );
+}
+
+.thumb-business::before {
+  content: "";
+
+  position: absolute;
+
+  inset:
+    26% 14% 22%;
+
+  background:
+    linear-gradient(
+      90deg,
+
+      transparent 0 8%,
+
+      #7492f0 8% 11%,
+
+      transparent 11% 23%,
+
+      #a0b3ff 23% 27%,
+
+      transparent 27% 40%,
+
+      #5e75c0 40% 44%,
+
+      transparent 44% 57%,
+
+      #92a8ff 57% 61%,
+
+      transparent 61% 73%,
+
+      #667fcf 73% 77%,
+
+      transparent 77%
+    );
+
+  opacity: 0.65;
+
+  transform:
+    skewY(-10deg);
+}
+
+
+/* =====================================================
+   06 — PEOPLE
+   ===================================================== */
+
+.thumb-people {
+  background:
+    radial-gradient(
+      circle at 50% 38%,
+      rgba(196, 160, 126, 0.45),
+      transparent 18%
+    ),
+    radial-gradient(
+      circle at 50% 76%,
+      rgba(120, 96, 82, 0.34),
+      transparent 25%
+    ),
+    linear-gradient(
+      150deg,
+      #29201c,
+      #0a0909 72%
+    );
+}
+
+.thumb-people::before {
+  content: "";
+
+  position: absolute;
+
+  width: 70px;
+  height: 70px;
+
+  left: 50%;
+  top: 23%;
+
+  transform:
+    translateX(-50%);
+
+  border-radius: 50%;
+
+  border:
+    1px solid
+    rgba(228, 204, 182, 0.28);
+}
+
+
+/* =====================================================
+   07 — LIFE
+   ===================================================== */
+
+.thumb-life {
+  background:
+    radial-gradient(
+      circle at 35% 35%,
+      rgba(126, 181, 126, 0.40),
+      transparent 18%
+    ),
+    radial-gradient(
+      circle at 69% 60%,
+      rgba(184, 139, 103, 0.38),
+      transparent 20%
+    ),
+    linear-gradient(
+      145deg,
+      #18231a,
+      #0a0d0a 72%
+    );
+}
+
+.thumb-life::before {
+  content: "";
+
+  position: absolute;
+
+  inset: 25%;
+
+  border:
+    1px solid
+    rgba(163, 199, 158, 0.28);
+
+  transform:
+    rotate(13deg);
+}
+
+
+/* =====================================================
+   FEATURED CARD CONTENT
+   ===================================================== */
+
+.featured-card-body {
+  min-height: 190px;
+
+  padding: 20px;
+
+  display: flex;
+
+  flex-direction: column;
+}
+
+.featured-category {
+  margin-bottom: 12px;
+
+  color: var(--accent);
+
+  font-size: 8px;
+  font-weight: 850;
+
+  letter-spacing: 1.7px;
+
+  text-transform: uppercase;
+}
+
+.featured-card h3 {
+  margin-bottom: 12px;
+
+  font-size: 19px;
+
+  line-height: 1.16;
+
+  letter-spacing: -0.45px;
+}
+
+.featured-card p {
+  margin-bottom: 18px;
+
+  color: var(--muted);
+
+  font-size: 11px;
+
+  line-height: 1.58;
+}
+
+.featured-meta {
+  margin-top: auto;
+
+  display: flex;
+
+  justify-content: space-between;
+
+  gap: 10px;
+
+  color: #59606a;
+
+  font-size: 8px;
+  font-weight: 750;
+
+  letter-spacing: 1px;
+
+  text-transform: uppercase;
+}
