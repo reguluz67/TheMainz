@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Mainz | Interesting Things Worth Knowing</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: #08090b;
+            color: #f5f5f5;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 28px 6%;
+            border-bottom: 1px solid #24262b;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: 5px;
+        }
+
+        nav {
+            display: flex;
+            gap: 28px;
+        }
+
+        nav a {
+            color: #aaa;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.2s;
+        }
+
+        nav a:hover {
+            color: white;
+        }
+
+        .theme {
+            border: 1px solid #333;
+            background: transparent;
+            color: white;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+        }
+
+        .hero {
+            min-height: 650px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 8%;
+            background:
+                radial-gradient(circle at 75% 50%, #152039 0%, transparent 35%),
+                radial-gradient(circle at 65% 70%, #221531 0%, transparent 30%),
+                #08090b;
+        }
+
+        .eyebrow {
+            color: #7d8ba5;
+            letter-spacing: 4px;
+            font-size: 12px;
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            font-size: clamp(60px, 10vw, 140px);
+            line-height: 0.9;
+            letter-spacing: -5px;
+            margin-bottom: 28px;
+        }
+
+        .hero h2 {
+            font-size: clamp(25px, 3vw, 42px);
+            font-weight: 400;
+            color: #c7c9ce;
+            margin-bottom: 18px;
+        }
+
+        .hero p {
+            color: #858991;
+            max-width: 600px;
+            font-size: 17px;
+            line-height: 1.7;
+        }
+
+        .explore {
+            display: inline-block;
+            margin-top: 35px;
+            color: #0a0a0a;
+            background: white;
+            padding: 15px 24px;
+            text-decoration: none;
+            width: fit-content;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .sections {
+            padding: 80px 6%;
+        }
+
+        .sections-title {
+            color: #767b84;
+            font-size: 12px;
+            letter-spacing: 3px;
+            margin-bottom: 30px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            border-top: 1px solid #292b30;
+            border-left: 1px solid #292b30;
+        }
+
+        .card {
+            min-height: 210px;
+            padding: 30px;
+            border-right: 1px solid #292b30;
+            border-bottom: 1px solid #292b30;
+            transition: background 0.2s;
+        }
+
+        .card:hover {
+            background: #111318;
+        }
+
+        .card-number {
+            color: #525761;
+            font-size: 11px;
+            margin-bottom: 65px;
+        }
+
+        .card h3 {
+            font-size: 22px;
+            letter-spacing: 1px;
+        }
+
+        .card p {
+            color: #747983;
+            margin-top: 10px;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        footer {
+            display: flex;
+            justify-content: space-between;
+            padding: 40px 6%;
+            border-top: 1px solid #24262b;
+            color: #62666e;
+            font-size: 12px;
+        }
+
+        @media (max-width: 900px) {
+            nav {
+                display: none;
+            }
+
+            .grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .hero {
+                min-height: 560px;
+            }
+        }
+
+        @media (max-width: 520px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            h1 {
+                letter-spacing: -2px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">THE MAINZ</div>
+
+    <nav>
+        <a href="#">Tech</a>
+        <a href="#">World</a>
+        <a href="#">Business</a>
+        <a href="#">Environment</a>
+        <a href="#">Travel</a>
+        <a href="#">People</a>
+        <a href="#">Life</a>
+    </nav>
+
+    <button class="theme" aria-label="Change theme">☾</button>
+</header>
+
+<main>
+
+    <section class="hero">
+        <div class="eyebrow">
+            STORIES • IDEAS • TECHNOLOGY • PEOPLE • THE WORLD
+        </div>
+
+        <h1>THE MAINZ</h1>
+
+        <h2>Interesting things worth knowing.</h2>
+
+        <p>
+            A curated view of the stories, ideas and discoveries
+            shaping technology, business, our planet and everyday life.
+        </p>
+
+        <a class="explore" href="#discover">EXPLORE ↓</a>
+    </section>
+
+    <section class="sections" id="discover">
+
+        <div class="sections-title">EXPLORE THE MAINZ</div>
+
+        <div class="grid">
+
+            <div class="card">
+                <div class="card-number">01</div>
+                <h3>TECH</h3>
+                <p>AI, crypto, Bitcoin, science and emerging technology.</p>
+            </div>
+
+            <div class="card">
+                <div class="card-number">02</div>
+                <h3>WORLD</h3>
+                <p>Important events and ideas shaping the world.</p>
+            </div>
+
+            <div class="card">
+                <div class="card-number">03</div>
+                <h3>BUSINESS</h3>
+                <p>Companies, markets, money and the changing economy.</p>
+            </div>
+
+            <div class="card">
+                <div class="card-number">04</div>
+                <h3>ENVIRONMENT</h3>
+                <p>Climate, energy, nature and our changing planet.</p>
+            </div>
+
+            <div class="card">
+                <div class="card-number">05</div>
+                <h3>TRAVEL</h3>
+                <p>Places, cultures, food and exploration.</p>
+            </div>
+
+            <div class="card">
+                <div class="card-number">06</div>
+                <h3>PEOPLE</h3>
+                <p>Remarkable people, stories and achievements.</p>
+            </div>
+
+            <div class="card">
+                <div class="card-number">07</div>
+                <h3>LIFE</h3>
+                <p>Health, culture, ideas and everyday living.</p>
+            </div>
+
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <div>THE MAINZ</div>
+    <div>Interesting things worth knowing.</div>
+</footer>
+
+</body>
+</html>
