@@ -434,136 +434,208 @@ if (
 
   let pointerActive = false;
 
-  let pointerStartX = 0;
+let pointerStartX = 0;
 
-  let pointerStartOffset = 0;
+let pointerStartOffset = 0;
+
+let pointerMoved = false;
+
+let pointerStartCard = null;
 
 
   featuredWindow.addEventListener(
-    "pointerdown",
+  "pointerdown",
 
-    function (event) {
+  function (event) {
 
-      pointerActive = true;
+    pointerActive = true;
 
+    pointerMoved = false;
 
-      /*
-        Pause only because a drag has
-        actually started.
+    pointerStartX =
+      event.clientX;
 
-        Simple mouse hover does nothing.
-      */
-
-      featuredPaused = true;
+    pointerStartOffset =
+      featuredOffset;
 
 
-      pointerStartX =
-        event.clientX;
+    /*
+      Remember whether the pointer began
+      on a real clickable Featured story.
 
+      This survives pointer capture.
+    */
 
-      pointerStartOffset =
-        featuredOffset;
-
-
-      featuredWindow.setPointerCapture(
-        event.pointerId
+    pointerStartCard =
+      event.target.closest(
+        ".featured-card-clickable"
       );
 
-    }
-  );
+
+    featuredPaused = true;
+
+
+    featuredWindow.setPointerCapture(
+      event.pointerId
+    );
+
+  }
+);
 
 
   featuredWindow.addEventListener(
-    "pointermove",
+  "pointermove",
 
-    function (event) {
+  function (event) {
 
-      if (!pointerActive) {
-
-        return;
-
-      }
+    if (!pointerActive) {
+      return;
+    }
 
 
-      const movement =
-        event.clientX -
-        pointerStartX;
+    const movement =
+      event.clientX -
+      pointerStartX;
 
 
-      featuredOffset =
-        pointerStartOffset -
-        movement;
+    /*
+      A small amount of pointer movement
+      is normal during a click.
 
+      Only treat the interaction as dragging
+      after the pointer moves more than 6px.
+    */
 
-      const originalWidth =
-        getOriginalSetWidth();
+    if (
+      Math.abs(movement) > 6
+    ) {
 
-
-      if (originalWidth > 0) {
-
-        while (
-          featuredOffset < 0
-        ) {
-
-          featuredOffset +=
-            originalWidth;
-
-        }
-
-
-        while (
-          featuredOffset >=
-          originalWidth
-        ) {
-
-          featuredOffset -=
-            originalWidth;
-
-        }
-
-      }
-
-
-      drawFeatured();
+      pointerMoved = true;
 
     }
-  );
+
+
+    if (!pointerMoved) {
+      return;
+    }
+
+
+    featuredOffset =
+      pointerStartOffset -
+      movement;
+
+
+    const originalWidth =
+      getOriginalSetWidth();
+
+
+    if (originalWidth > 0) {
+
+      while (
+        featuredOffset < 0
+      ) {
+
+        featuredOffset +=
+          originalWidth;
+
+      }
+
+
+      while (
+        featuredOffset >=
+        originalWidth
+      ) {
+
+        featuredOffset -=
+          originalWidth;
+
+      }
+
+    }
+
+
+    drawFeatured();
+
+  }
+);
 
 
   function finishFeaturedDrag() {
 
-    if (!pointerActive) {
+  if (!pointerActive) {
+    return;
+  }
+
+
+  const clickedCard =
+    pointerStartCard;
+
+
+  const wasDrag =
+    pointerMoved;
+
+
+  pointerActive = false;
+
+  pointerMoved = false;
+
+  pointerStartCard = null;
+
+  featuredPaused = false;
+
+
+  /*
+    If the pointer started on a real story
+    and did not move enough to count as a
+    drag, open the article.
+
+    The carousel continues moving normally.
+  */
+
+  if (
+    !wasDrag &&
+    clickedCard
+  ) {
+
+    const articleUrl =
+      clickedCard.dataset.articleUrl;
+
+
+    if (articleUrl) {
+
+      window.location.href =
+        articleUrl;
 
       return;
 
     }
 
-
-    pointerActive = false;
-
-    featuredPaused = false;
+  }
 
 
-    /*
-      Resume shortly after a real drag.
-    */
+  /*
+    Pause briefly only after an actual drag.
+  */
+
+  if (wasDrag) {
 
     manualPauseUntil =
       Date.now() + 1200;
 
   }
 
-
-  featuredWindow.addEventListener(
-    "pointerup",
-    finishFeaturedDrag
-  );
+}
 
 
   featuredWindow.addEventListener(
-    "pointercancel",
-    finishFeaturedDrag
-  );
+  "pointerup",
+  finishFeaturedDrag
+);
+
+featuredWindow.addEventListener(
+  "pointercancel",
+  finishFeaturedDrag
+);
 
 
   /* ===================================================

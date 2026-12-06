@@ -11,9 +11,9 @@ const featuredOriginal =
     "featuredSetOriginal"
   );
 
-const featuredWindow =
+const featuredRendererWindow =
   document.getElementById(
-    "featuredWindow"
+    "featuredRendererWindow"
   );
 
 
@@ -238,9 +238,9 @@ function openFeaturedStory(card) {
    DELEGATED CLICK HANDLER
    ===================================================== */
 
-if (featuredWindow) {
+if (featuredRendererWindow) {
 
-  featuredWindow.addEventListener(
+  featuredRendererWindow.addEventListener(
     "click",
 
     function (event) {
@@ -253,7 +253,7 @@ if (featuredWindow) {
 
       if (
         !card ||
-        !featuredWindow.contains(card)
+        !featuredRendererWindow.contains(card)
       ) {
         return;
       }
@@ -265,7 +265,7 @@ if (featuredWindow) {
   );
 
 
-  featuredWindow.addEventListener(
+  featuredRendererWindow.addEventListener(
     "keydown",
 
     function (event) {
@@ -286,7 +286,7 @@ if (featuredWindow) {
 
       if (
         !card ||
-        !featuredWindow.contains(card)
+        !featuredRendererWindow.contains(card)
       ) {
         return;
       }
