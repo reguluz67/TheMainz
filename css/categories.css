@@ -216,9 +216,9 @@
 
   color: #6f7782;
 
-  font-size: 16px;
+  font-size: 17px;
 
-  line-height: 1.45;
+  line-height: 1.6;
 
   transition:
     color 0.3s ease,
@@ -325,7 +325,7 @@
 
 
   .explore-name {
-    font-size: 16px;
+    font-size: 17px;
   }
 
 }
@@ -394,7 +394,7 @@
   .explore-description {
     grid-area: description;
 
-    font-size: 10px;
+    font-size: 14px;
   }
 
 

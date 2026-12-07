@@ -584,7 +584,7 @@
 }
 
 .latest-category {
-  font-size: 7px;
+  font-size: 12px;
   font-weight: 850;
 
   letter-spacing: 1.4px;
@@ -595,7 +595,7 @@
 .latest-time {
   color: #555d67;
 
-  font-size: 7px;
+  font-size: 12px;
   font-weight: 750;
 
   letter-spacing: 1px;
@@ -855,11 +855,11 @@
   }
 
   .latest-row h3 {
-    font-size: 14px;
+    font-size: 16px;
   }
 
   .latest-row p {
-    font-size: 9px;
+    font-size: 16px;
 
     display:
       -webkit-box;
