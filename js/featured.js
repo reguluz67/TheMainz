@@ -67,7 +67,7 @@ if (
     Hovering does NOT pause the carousel.
   */
 
-  const featuredSpeed = 8;
+  const featuredSpeed = 64;
 
 
   /* ===================================================
