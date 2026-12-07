@@ -500,3 +500,83 @@
   }
 
 }
+
+/* =====================================================
+   THE MAINZ
+   EXPLORE — 875PX MOBILE-DESKTOP READABILITY
+   ===================================================== */
+
+@media (max-width: 900px) {
+
+  .explore {
+    padding-left: 48px;
+    padding-right: 48px;
+  }
+
+
+  .explore-header h2 {
+    font-size: 46px;
+  }
+
+
+  .explore-hint {
+    font-size: 14px;
+  }
+
+
+  .explore-row {
+    grid-template-columns:
+      44px minmax(0, 1fr) 32px;
+
+    grid-template-areas:
+      "number name arrow"
+      ". description .";
+
+    column-gap: 18px;
+
+    row-gap: 8px;
+
+    padding-top: 20px;
+    padding-bottom: 20px;
+  }
+
+
+  .explore-number {
+    grid-area: number;
+
+    align-self: start;
+  }
+
+
+  .explore-name {
+    grid-area: name;
+
+    min-width: 0;
+
+    font-size: 28px;
+    line-height: 1.15;
+
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+
+  .explore-description {
+    grid-area: description;
+
+    min-width: 0;
+
+    font-size: 22px;
+    line-height: 1.45;
+  }
+
+
+  .explore-arrow {
+    grid-area: arrow;
+
+    align-self: start;
+
+    font-size: 20px;
+  }
+
+}

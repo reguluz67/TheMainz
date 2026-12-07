@@ -941,3 +941,57 @@
     opacity,
     filter;
 }
+
+/* =====================================================
+   THE MAINZ
+   LATEST — 875PX MOBILE-DESKTOP READABILITY
+   ===================================================== */
+
+@media (max-width: 900px) {
+
+  .latest {
+    padding-left: 42px;
+    padding-right: 42px;
+  }
+
+
+  @media (max-width: 900px) {
+
+  .latest {
+    padding-left: 48px;
+    padding-right: 48px;
+  }
+
+
+  .latest-header h2 {
+    font-size: 46px;
+  }
+
+
+  .latest-count {
+    font-size: 15px;
+  }
+
+
+  .latest-category {
+    font-size: 15px;
+  }
+
+
+  .latest-time {
+    font-size: 14px;
+  }
+
+
+  .latest-row h3 {
+    font-size: 30px;
+    line-height: 1.18;
+  }
+
+
+  .latest-row p {
+    font-size: 23px;
+    line-height: 1.5;
+  }
+
+}

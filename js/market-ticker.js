@@ -324,7 +324,7 @@ function renderTradingViewTicker(
         showSymbolLogo:
           true,
 
-        colorTheme:
+        colorTheme: 
           "dark",
 
         isTransparent:
@@ -487,6 +487,9 @@ async function initializeMarketTicker() {
       null;
 
   }
+
+window.mainzDetectedCountry =
+  countryCode;
 
 
   const region =
