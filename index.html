@@ -26,6 +26,8 @@
   <link rel="stylesheet" href="css/categories.css">
   <link rel="stylesheet" href="css/footer.css">
   <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/market-ticker.css">
+  <link rel="stylesheet" href="css/local-market-board.css">
   <link rel="stylesheet" href="css/page-transition.css">
 
 </head>
@@ -112,7 +114,63 @@
 
   </header>
 
+<!-- MARKET TICKER -->
 
+<section
+  class="market-ticker"
+  id="marketTicker"
+  aria-label="Live market data"
+>
+
+  <div class="market-ticker-inner">
+
+    <div
+      class="market-ticker-region"
+      id="marketTickerRegion"
+    >
+      🌐 Global Markets
+    </div>
+
+    <div
+      class="market-ticker-feed"
+      id="marketTickerFeed"
+    >
+
+      <div class="market-ticker-placeholder">
+        Loading market data…
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- LOCAL MARKET BOARD -->
+
+<section
+  class="local-market-board"
+  id="localMarketBoard"
+  aria-label="Local market stocks"
+>
+
+  <div class="local-market-board-inner">
+
+    <div
+      class="local-market-country"
+      id="localMarketCountry"
+    >
+      🇵🇭 Philippines
+    </div>
+
+    <div
+      class="local-market-stocks"
+      id="localMarketStocks"
+    ></div>
+
+  </div>
+
+</section>
 
   <main>
 
@@ -734,6 +792,26 @@
     src="js/categories.js"
     defer
   ></script>
+
+<script
+  src="data/market-data.js"
+  defer
+></script>
+
+<script
+  src="js/market-ticker.js"
+  defer
+></script>
+
+<script
+  src="data/local-market-data.js"
+  defer
+></script>
+
+<script
+  src="js/local-market-board.js"
+  defer
+></script>
 
 <script
   src="js/page-transition.js"

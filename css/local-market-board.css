@@ -1,0 +1,474 @@
+/* =====================================================
+   THE MAINZ
+   LOCAL MARKET SPLIT-FLAP BOARD
+   ===================================================== */
+
+.local-market-board {
+  position: relative;
+
+  z-index: 39;
+
+  width: 100%;
+
+  height: 31px;
+
+  overflow: hidden;
+
+  background:
+    #080b0f;
+
+  border-bottom:
+    1px solid rgba(255, 255, 255, 0.06);
+
+  opacity: 0;
+
+  transition:
+    opacity 0.35s ease;
+}
+
+
+.local-market-board.local-market-board-ready {
+  opacity: 1;
+}
+
+
+/* =====================================================
+   FULL-WIDTH GRID
+   ===================================================== */
+
+.local-market-board-inner {
+  display: grid;
+
+  grid-template-columns:
+    auto minmax(0, 1fr);
+
+  width: 100%;
+  height: 31px;
+}
+
+
+/* =====================================================
+   COUNTRY
+   ===================================================== */
+
+.local-market-country {
+  display: flex;
+
+  align-items: center;
+
+  height: 31px;
+
+  padding:
+    0 14px;
+
+  white-space: nowrap;
+
+  color:
+    #777f89;
+
+  border-right:
+    1px solid rgba(255, 255, 255, 0.065);
+
+  font-size: 7px;
+
+  font-weight: 850;
+
+  letter-spacing: 1px;
+
+  text-transform: uppercase;
+}
+
+
+/* =====================================================
+   STOCK GRID
+   ===================================================== */
+
+.local-market-stocks {
+  display: grid;
+
+  grid-template-columns:
+    repeat(
+      var(--local-stock-count, 4),
+      minmax(0, 1fr)
+    );
+
+  min-width: 0;
+
+  height: 31px;
+}
+
+
+/* =====================================================
+   INDIVIDUAL STOCK CELL
+   ===================================================== */
+
+.local-stock {
+  position: relative;
+
+  min-width: 0;
+
+  height: 31px;
+
+  overflow: hidden;
+
+  border-right:
+    1px solid rgba(255, 255, 255, 0.05);
+
+  background:
+    linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0.018),
+      transparent
+    );
+}
+
+
+.local-stock:last-child {
+  border-right: 0;
+}
+
+
+/* =====================================================
+   SPLIT-FLAP WINDOW
+   ===================================================== */
+
+.local-stock-window {
+  position: relative;
+
+  width: 100%;
+  height: 31px;
+
+  overflow: hidden;
+
+  perspective: 400px;
+}
+
+
+.local-stock-face {
+  position: absolute;
+
+  inset: 0;
+
+  display: grid;
+
+  grid-template-columns:
+    auto 1fr auto;
+
+  align-items: center;
+
+  gap: 8px;
+
+  padding:
+    0 13px;
+
+  backface-visibility: hidden;
+
+  transform-origin:
+    center center;
+}
+
+
+/* =====================================================
+   STOCK SYMBOL
+   ===================================================== */
+
+.local-stock-symbol {
+  overflow: hidden;
+
+  color: #d5d8dd;
+
+  font-size: 11px;
+  font-weight: 750;
+
+  letter-spacing: 0.15px;
+
+  text-overflow: ellipsis;
+
+  white-space: nowrap;
+}
+
+
+/* =====================================================
+   STOCK PRICE
+   ===================================================== */
+
+.local-stock-price {
+  min-width: 0;
+
+  overflow: hidden;
+
+  color:
+    #8f969f;
+
+  font-size: 11px;
+font-weight: 750;
+
+letter-spacing: 0.15px;
+
+  font-variant-numeric: tabular-nums;
+
+  text-align: right;
+
+  text-overflow: ellipsis;
+
+  white-space: nowrap;
+}
+
+
+/* =====================================================
+   DAILY CHANGE
+   ===================================================== */
+
+.local-stock-change {
+  font-size: 6px;
+  opacity: 0.55;
+
+  font-weight: 800;
+
+  font-variant-numeric:
+    tabular-nums;
+
+  white-space: nowrap;
+}
+
+
+.local-stock-change.is-up {
+  color: #53b987;
+}
+
+
+.local-stock-change.is-down {
+  color: #db6b6b;
+}
+
+
+.local-stock-change.is-flat {
+  color: #7d858f;
+}
+
+
+/* =====================================================
+   AIRPORT-BOARD CENTER SEAM
+   ===================================================== */
+
+.local-stock::after {
+  content: "";
+
+  position: absolute;
+
+  z-index: 5;
+
+  left: 0;
+  right: 0;
+  top: 50%;
+
+  height: 1px;
+
+  pointer-events: none;
+
+  background:
+    rgba(0, 0, 0, 0.28);
+}
+
+
+/* =====================================================
+   FLIP OUT
+   ===================================================== */
+
+.local-stock-face.is-flipping-out {
+  animation:
+    local-market-flip-out
+    0.24s
+    cubic-bezier(
+      0.55,
+      0.05,
+      0.68,
+      0.53
+    )
+    forwards;
+}
+
+
+@keyframes local-market-flip-out {
+
+  from {
+    opacity: 1;
+
+    transform:
+      rotateX(0deg);
+  }
+
+  to {
+    opacity: 0;
+
+    transform:
+      rotateX(-86deg);
+  }
+
+}
+
+
+/* =====================================================
+   FLIP IN
+   ===================================================== */
+
+.local-stock-face.is-flipping-in {
+  animation:
+    local-market-flip-in
+    0.34s
+    cubic-bezier(
+      0.16,
+      1,
+      0.3,
+      1
+    )
+    forwards;
+}
+
+
+@keyframes local-market-flip-in {
+
+  from {
+    opacity: 0;
+
+    transform:
+      rotateX(86deg);
+  }
+
+  to {
+    opacity: 1;
+
+    transform:
+      rotateX(0deg);
+  }
+
+}
+
+
+/* =====================================================
+   TABLET
+   ===================================================== */
+
+@media (max-width: 1000px) {
+
+  .local-market-country {
+    padding:
+      0 10px;
+
+    font-size: 6px;
+  }
+
+
+  .local-stock-face {
+    gap: 6px;
+
+    padding:
+      0 9px;
+  }
+
+}
+
+
+/* =====================================================
+   MOBILE
+   ===================================================== */
+
+@media (max-width: 700px) {
+
+  .local-market-board,
+  .local-market-board-inner,
+  .local-market-stocks,
+  .local-stock,
+  .local-stock-window {
+    height: 29px;
+  }
+
+
+  .local-market-country {
+    height: 29px;
+
+    padding:
+      0 8px;
+
+    font-size: 6px;
+
+    letter-spacing: 0.6px;
+  }
+
+
+  .local-stock-face {
+    padding:
+      0 7px;
+
+    gap: 5px;
+  }
+
+
+  .local-stock-symbol,
+  .local-stock-price {
+    font-size: 7px;
+  }
+
+
+  .local-stock-change {
+    font-size: 6px;
+  }
+
+}
+
+
+/* =====================================================
+   VERY SMALL SCREENS
+   ===================================================== */
+
+@media (max-width: 480px) {
+
+  .local-market-country {
+    max-width: 78px;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+  }
+
+
+  .local-stock-face {
+    grid-template-columns:
+      auto 1fr;
+
+    gap: 5px;
+  }
+
+
+  /*
+    On very narrow screens the percent
+    change is hidden rather than crushing
+    the symbol and price.
+  */
+
+  .local-stock-change {
+    display: none;
+  }
+
+}
+
+
+/* =====================================================
+   REDUCED MOTION
+   ===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .local-market-board {
+    opacity: 1;
+
+    transition: none;
+  }
+
+
+  .local-stock-face.is-flipping-out,
+  .local-stock-face.is-flipping-in {
+    animation: none;
+  }
+
+}

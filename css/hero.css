@@ -34,13 +34,12 @@
     visible vertical edge.
   */
 
-  top: 64px;
+  top: 0;
   right: -70px;
   left: 28%;
 
-  height:
-    calc(100% - 64px);
-
+  height: 100%;
+   
   background-image:
     url("../earth-hero.png");
 

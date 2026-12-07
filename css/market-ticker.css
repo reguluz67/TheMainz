@@ -1,0 +1,291 @@
+/* =====================================================
+   THE MAINZ
+   MARKET TICKER
+   ===================================================== */
+
+.market-ticker {
+  position: relative;
+
+  margin-top: 64px;
+
+  z-index: 40;
+
+  width: 100%;
+
+  min-height: 46px;
+
+  overflow: hidden;
+
+  opacity: 0;
+
+  background:
+    rgba(7, 9, 12, 0.96);
+
+  border-bottom:
+    1px solid rgba(255, 255, 255, 0.07);
+
+  transition:
+    opacity 0.45s ease;
+}
+
+
+.market-ticker.market-ticker-ready {
+  opacity: 1;
+}
+
+
+/* =====================================================
+   INNER LAYOUT
+   ===================================================== */
+
+.market-ticker-inner {
+  display: grid;
+
+  grid-template-columns:
+    auto minmax(0, 1fr);
+
+  align-items: center;
+
+  min-height: 46px;
+}
+
+
+/* =====================================================
+   REGION LABEL
+   ===================================================== */
+
+.market-ticker-region {
+  position: relative;
+
+  z-index: 2;
+
+  display: flex;
+
+  align-items: center;
+
+  height: 46px;
+
+  padding:
+    0 18px;
+
+  white-space: nowrap;
+
+  color:
+    #8d949e;
+
+  background:
+    #090c10;
+
+  border-right:
+    1px solid rgba(255, 255, 255, 0.08);
+
+  font-size:
+    8px;
+
+  font-weight:
+    850;
+
+  letter-spacing:
+    1.25px;
+
+  text-transform:
+    uppercase;
+}
+
+
+/* Small BTC-orange status point */
+
+.market-ticker-region::after {
+  content: "";
+
+  width: 5px;
+  height: 5px;
+
+  margin-left:
+    9px;
+
+  border-radius:
+    50%;
+
+  background:
+    #F7931A;
+
+  box-shadow:
+    0 0 10px
+    rgba(247, 147, 26, 0.42);
+}
+
+
+/* =====================================================
+   LIVE FEED AREA
+   ===================================================== */
+
+.market-ticker-feed {
+  position: relative;
+
+  min-width: 0;
+
+  min-height: 46px;
+
+  overflow: hidden;
+
+  background:
+    transparent;
+}
+
+
+/*
+  TradingView's custom element occupies
+  the remaining width.
+*/
+
+.market-ticker-feed
+tv-ticker-tape {
+  display: block;
+
+  width: 100%;
+  min-height: 46px;
+}
+
+
+/* =====================================================
+   LOADING PLACEHOLDER
+   ===================================================== */
+
+.market-ticker-placeholder,
+.market-ticker-unavailable {
+  display: flex;
+
+  align-items: center;
+
+  min-height: 46px;
+
+  padding:
+    0 18px;
+
+  color:
+    #626a75;
+
+  font-size:
+    8px;
+
+  font-weight:
+    750;
+
+  letter-spacing:
+    1px;
+
+  text-transform:
+    uppercase;
+}
+
+
+/* =====================================================
+   MOBILE
+   ===================================================== */
+
+@media (max-width: 700px) {
+
+  .market-ticker {
+    min-height: 42px;
+    margin-top: 58px;
+  }
+
+
+  .market-ticker-inner {
+    grid-template-columns:
+      auto minmax(0, 1fr);
+
+    min-height:
+      42px;
+  }
+
+
+  .market-ticker-region {
+    height:
+      42px;
+
+    padding:
+      0 10px;
+
+    font-size:
+      7px;
+
+    letter-spacing:
+      0.8px;
+  }
+
+
+  .market-ticker-region::after {
+    display: none;
+  }
+
+
+  .market-ticker-feed,
+  .market-ticker-feed
+  tv-ticker-tape {
+    min-height:
+      42px;
+  }
+
+}
+
+
+/* =====================================================
+   REDUCED MOTION
+   ===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .market-ticker {
+    opacity: 1;
+
+    transition: none;
+  }
+
+}
+
+/* =====================================================
+   TRADINGVIEW LEGACY EMBED
+   ===================================================== */
+
+.market-ticker-feed
+.tradingview-widget-container {
+  width: 100%;
+
+  min-height: 46px;
+}
+
+
+.market-ticker-feed
+.tradingview-widget-container__widget {
+  width: 100%;
+
+  min-height: 46px;
+}
+
+
+.market-ticker-feed iframe {
+  display: block;
+
+  width: 100% !important;
+
+  min-height: 46px !important;
+
+  border: 0;
+}
+
+
+@media (max-width: 700px) {
+
+  .market-ticker-feed
+  .tradingview-widget-container,
+
+  .market-ticker-feed
+  .tradingview-widget-container__widget,
+
+  .market-ticker-feed iframe {
+    min-height: 42px !important;
+  }
+
+}
