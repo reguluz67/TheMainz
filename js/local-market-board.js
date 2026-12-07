@@ -1,6 +1,6 @@
 /* =====================================================
    THE MAINZ
-   LIVE LOCAL FX SPLIT-FLAP BOARD
+   REF LOCAL FX SPLIT-FLAP BOARD
    ===================================================== */
 
 
@@ -260,7 +260,7 @@ function createMainzLocalFxFace(
   /*
     Reuse the existing three-column CSS.
 
-    The third column shows a genuine LIVE
+    The third column shows a genuine REF
     indicator rather than a fabricated
     percentage change.
   */
@@ -311,7 +311,7 @@ function createMainzLocalFxFace(
 
   setMainzLocalFxText(
     status,
-    "LIVE"
+    "REF"
   );
 
 
@@ -386,7 +386,7 @@ function createMainzLocalFxCell(
 
 
 /* =====================================================
-   FETCH LIVE FX
+   FETCH REF FX
    ===================================================== */
 
 async function fetchMainzLocalFxData() {
@@ -790,7 +790,7 @@ function flipRandomMainzLocalFxSlot() {
     are already visible.
 
     In that case, refresh the chosen cell
-    with its latest live value instead of
+    with its latest REF value instead of
     introducing duplicate pairs.
   */
 
@@ -903,7 +903,7 @@ function scheduleMainzLocalFxFlip() {
 
 
 /* =====================================================
-   REFRESH LIVE DATA
+   REFRESH REF DATA
    ===================================================== */
 
 async function refreshMainzLocalFxData() {
@@ -1125,7 +1125,7 @@ async function initializeMainzLocalFxBoard() {
 
 
     console.warn(
-      "The Mainz live FX board could not start.",
+      "The Mainz REF FX board could not start.",
       error
     );
 

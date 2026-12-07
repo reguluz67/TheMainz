@@ -223,9 +223,9 @@
 
   font-size:
     clamp(
-      23px,
-      2vw,
-      29px
+      28px,
+      2.5vw,
+      34px
     );
 
   line-height: 1.15;
@@ -249,7 +249,7 @@
 
   color: #9198a3;
 
-  font-size: 14px;
+  font-size: 18px;
 
   line-height: 1.65;
 }
