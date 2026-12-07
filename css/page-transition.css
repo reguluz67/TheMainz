@@ -1,0 +1,45 @@
+/* =====================================================
+   THE MAINZ
+   GLOBAL PAGE FADE TRANSITION
+   ===================================================== */
+
+/*
+  Pages begin transparent and fade in
+  once page-transition.js marks them ready.
+*/
+
+body {
+  opacity: 0;
+
+  transition:
+    opacity 0.65s ease;
+}
+
+
+/* PAGE VISIBLE */
+
+body.page-ready {
+  opacity: 1;
+}
+
+
+/* PAGE LEAVING */
+
+body.page-leaving {
+  opacity: 0;
+}
+
+
+/* =====================================================
+   REDUCED MOTION
+   ===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  body {
+    opacity: 1;
+
+    transition: none;
+  }
+
+}
